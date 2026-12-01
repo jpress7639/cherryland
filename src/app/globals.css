@@ -423,7 +423,11 @@ img { display: block; max-width: 100%; }
   .contact-grid__inner { flex-direction: column; }
   .contact-grid__info { width: 100%; }
 }
-@media (max-width: 560px) { .field-row { flex-direction: column; gap: 0; } }
+@media (max-width: 560px) { 
+  .field-row { flex-direction: column; gap: 0; 
+  .crew-slider__track > li { flex-basis: 56%; }
+  } 
+}
 
 /* ---------- case study ---------- */
 .case-hero { padding-block: 20px clamp(32px, 5vw, 50px); }
