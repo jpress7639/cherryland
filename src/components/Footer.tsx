@@ -32,6 +32,7 @@ export async function Footer() {
         </div>
         <div className="site-footer__col">
           <h4>Connect</h4>
+          <Link href="/about">About Us</Link>
           <Link href="/contact">Contact</Link>
           <a href="https://www.instagram.com/wearecherryland?utm_source=website_link">Instagram</a>
           <a href="mailto:hq@cherryland.la">Email</a>
