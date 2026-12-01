@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { getServices } from '@/lib/content';
 
 export async function Footer() {
@@ -6,7 +7,15 @@ export async function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap site-footer__inner">
-        <div className="site-footer__logo">Cherryland</div>
+        <Link href="/" className="site-footer__logo" aria-label="Cherryland, home">
+          <Image
+            src="/brand/cl-footer-logo.svg"
+            alt="Cherryland"
+            width={240}
+            height={60}
+            className="site-footer__logo-img"
+          />
+        </Link>
         <div className="site-footer__col">
           <h4>Services</h4>
           {services.map((s) => (
@@ -16,19 +25,22 @@ export async function Footer() {
           ))}
         </div>
         <div className="site-footer__col">
-          <h4>Studio</h4>
-          <Link href="/work">Work</Link>
-          <Link href="/contact">Contact</Link>
+          <h4>Our Work</h4>
+          <Link href="/music">Music</Link>
+          <Link href="/brands">Brands</Link>
+          <Link href="/politics">Politics</Link>
         </div>
         <div className="site-footer__col">
           <h4>Connect</h4>
-          <a href="#">Instagram</a>
-          <a href="#">Email</a>
+          <Link href="/contact">Contact</Link>
+          <a href="https://www.instagram.com/wearecherryland?utm_source=website_link">Instagram</a>
+          <a href="mailto:hq@cherryland.la">Email</a>
         </div>
       </div>
       <div className="wrap site-footer__legal">
-        <span>© Cherryland</span>
+        <span>© Cherryland 2027</span>
         <span>Los Angeles</span>
+        <span>Site by Kaleidoscopic Press</span>
       </div>
     </footer>
   );
