@@ -14,6 +14,7 @@ import type { MapStop } from '@/lib/types';
 export function Header({ stops }: { stops: MapStop[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const firstLink = useRef<HTMLAnchorElement>(null);
   const button = useRef<HTMLButtonElement>(null);
 
@@ -47,10 +48,18 @@ export function Header({ stops }: { stops: MapStop[] }) {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
+  // Give the header a background once the page has scrolled
+   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const isCurrent = (href: string) => pathname === href || (href !== '/' && pathname.startsWith(href));
 
   return (
-    <header className="site-header" data-menu-open={open || undefined}>
+    <header className="site-header" data-menu-open={open || undefined} data-scrolled={scrolled || undefined}>
       <div className="wrap site-header__inner">
         <div className="site-header__brand">
           <Link href="/" aria-label="Cherryland home">

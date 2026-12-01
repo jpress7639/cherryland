@@ -1,11 +1,62 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (
+        el: HTMLElement,
+        options: { sitekey: string; theme?: 'light' | 'dark' | 'auto'; appearance?: 'always' | 'execute' | 'interaction-only' },
+      ) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
+
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
 const serviceOptions = ['Brand', 'Content', 'Campaign', 'Strategy', 'Not sure yet'];
 const budgetOptions = ['Under $10k', '$10k – $25k', '$25k – $50k', '$50k+'];
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+/** Cloudflare Turnstile: usually invisible; only shows a quick check if the visitor looks suspicious. */
+function TurnstileWidget({ siteKey }: { siteKey: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let widgetId: string | undefined;
+    let cancelled = false;
+    const render = () => {
+      if (cancelled || !ref.current || !window.turnstile || widgetId) return;
+      widgetId = window.turnstile.render(ref.current, { sitekey: siteKey, theme: 'light', appearance: 'interaction-only' });
+    };
+
+    if (window.turnstile) {
+      render();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>('script[data-turnstile]');
+      if (!script) {
+        script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.dataset.turnstile = 'true';
+        document.head.appendChild(script);
+      }
+      script.addEventListener('load', render);
+    }
+
+    return () => {
+      cancelled = true;
+      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+    };
+  }, [siteKey]);
+
+  // Turnstile adds a hidden "cf-turnstile-response" field to the surrounding form
+  return <div ref={ref} className="turnstile" />;
+}
 
 function ChipGroup({ legend, name, options }: { legend: string; name: string; options: string[] }) {
   return (
@@ -26,6 +77,12 @@ function ChipGroup({ legend, name, options }: { legend: string; name: string; op
 export function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
+  const startedAt = useRef(0);
+
+  // Remember when the form appeared. The server rejects submissions that arrive impossibly fast.
+  useEffect(() => {
+    if (status === 'idle') startedAt.current = Date.now();
+  }, [status]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -38,7 +95,7 @@ export function ContactForm() {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, startedAt: startedAt.current }),
       });
       const body = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) throw new Error(body.error || 'Something went wrong. Try again in a moment.');
@@ -47,6 +104,7 @@ export function ContactForm() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Try again in a moment.');
       setStatus('error');
+      window.turnstile?.reset(); // tokens are single-use
     }
   }
 
@@ -119,6 +177,8 @@ export function ContactForm() {
           <input type="text" name="company" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+
+      {TURNSTILE_SITE_KEY && <TurnstileWidget siteKey={TURNSTILE_SITE_KEY} />}
 
       <button type="submit" className="btn-solid" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending…' : 'Send inquiry'}
