@@ -39,7 +39,7 @@ export async function Footer() {
       </div>
       <div className="wrap site-footer__legal">
         <span>© Cherryland 2027</span>
-        <span>Los Angeles</span>
+        <span>Los Angeles, CA</span>
         <span>Site by Kaleidoscopic Press</span>
       </div>
     </footer>
