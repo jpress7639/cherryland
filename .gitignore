@@ -3,3 +3,6 @@ node_modules
 .env*.local
 .env
 *.tsbuildinfo
+.next
+*.tsbuildinfo
+.DS_Store

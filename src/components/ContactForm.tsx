@@ -66,19 +66,27 @@ export function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} noValidate={false}>
-      <div className="field">
-        <label className="label" htmlFor="name">
-          Your name
-        </label>
-        <input id="name" name="name" type="text" autoComplete="name" required placeholder="Full name" />
-      </div>
-
       <div className="field-row">
+        <div className="field">
+          <label className="label" htmlFor="name">
+            Your name
+          </label>
+          <input id="name" name="name" type="text" autoComplete="name" required placeholder="Full name" />
+        </div>
         <div className="field">
           <label className="label" htmlFor="email">
             Email
           </label>
           <input id="email" name="email" type="email" autoComplete="email" required placeholder="you@email.com" />
+        </div>
+      </div>
+
+      <div className="field-row">
+        <div className="field">
+          <label className="label" htmlFor="location">
+            Location
+          </label>
+          <input id="location" name="location" type="text" autoComplete="address-level2" placeholder="City, state or country" />
         </div>
         <div className="field">
           <label className="label" htmlFor="project">

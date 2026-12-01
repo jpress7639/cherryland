@@ -1,4 +1,4 @@
-import type { AboutPage, Service } from './types';
+import type { AboutPage, HomeContent, Service } from './types';
 
 /**
  * Content shown when no Sanity project is connected, and the source for `npm run seed`,
@@ -180,4 +180,18 @@ export const fallbackAbout: AboutPage = {
     { id: 'crew-2', name: 'Crew member', role: 'Role', bio: 'Short intro goes here.' },
     { id: 'crew-3', name: 'Crew member', role: 'Role', bio: 'Short intro goes here.' },
   ],
+};
+
+export const fallbackHome: HomeContent = {
+  eyebrow: 'Creative Agency',
+  headline: 'Welcome to\n*Cherryland.*',
+  intro:
+    "We tell stories we're passionate about for those who are ready to challenge convention. No matter how you roll the dice, your next move should include intention and strategy. Should tell a story.",
+  topics: [
+    { id: 'music', label: 'Music', href: '/music' },
+    { id: 'brands', label: 'Brands', href: '/brands' },
+    { id: 'politics', label: 'Politics', href: '/politics' },
+  ],
+  // Empty on purpose: the header slider shows brand-colour panels until photos or videos are added in the Studio
+  slides: [],
 };

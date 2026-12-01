@@ -41,20 +41,6 @@ export default function ContactPage() {
               </p>
               <p className="coords">34.0522° N, 118.2437° W. Los Angeles</p>
             </div>
-            <dl className="info-card info-card--rows">
-              <div>
-                <dt>Response time</dt>
-                <dd>Within 2 business days</dd>
-              </div>
-              <div>
-                <dt>Booking window</dt>
-                <dd>4–6 weeks out</dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>Los Angeles, CA</dd>
-              </div>
-            </dl>
           </aside>
         </div>
       </section>

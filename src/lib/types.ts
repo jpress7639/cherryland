@@ -49,6 +49,8 @@ export type CaseStudy = {
   /** Optional display headline. "\n" = line break, *text* = italic emphasis. Falls back to title. */
   headline?: string;
   tagline?: string;
+  /** Search/link-preview description; falls back to the tagline */
+  description?: string;
   client?: string;
   year?: string;
   location?: string;
@@ -71,4 +73,33 @@ export type AboutPage = {
   founders: { id: string; name: string; role?: string; bio: string }[];
   crewHeading: string;
   crew: { id: string; name: string; role?: string; bio?: string; photo?: string }[];
+};
+
+/** One block in a custom page. Headlines use "\n" for line breaks and *text* for italic emphasis. */
+export type PageSection =
+  | { id: string; type: 'hero'; eyebrow?: string; headline: string; body?: string; image?: { url: string; alt?: string } }
+  | { id: string; type: 'text'; heading?: string; body: NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']> }
+  | { id: string; type: 'image'; url: string; alt: string; caption?: string; width: 'contained' | 'full' }
+  | { id: string; type: 'media'; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string; width: 'contained' | 'full' }
+  | { id: string; type: 'columns'; heading?: string; items: { id: string; title: string; body: string }[] }
+  | { id: string; type: 'cta'; headline: string; buttonLabel: string; buttonHref: string };
+
+export type CustomPage = {
+  title: string;
+  slug: string;
+  description?: string;
+  hideFromSearch: boolean;
+  sections: PageSection[];
+};
+
+export type HeroSlide = { id: string; kind: 'photo' | 'video'; url: string; poster?: string; alt?: string };
+
+export type HomeContent = {
+  eyebrow: string;
+  /** "\n" = line break, *text* = italic cherry emphasis */
+  headline: string;
+  intro: string;
+  /** Links under the intro. Each points at a one-off page (/music, /brands, /politics by default). */
+  topics: { id: string; label: string; href: string }[];
+  slides: HeroSlide[];
 };

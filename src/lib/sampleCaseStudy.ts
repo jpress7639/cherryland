@@ -10,28 +10,29 @@ const block = (text: string, style: 'normal' | 'blockquote' = 'normal') => ({
 
 /** Placeholder used until a Sanity project is connected. Replace with a real project. */
 export const sampleCaseStudy: CaseStudy = {
-  title: 'Tiffany Haddish',
-  slug: 'tiffany-haddish',
-  headline: 'Tiffany Haddish:\npartnership built for *Super King Markets.*',
+  title: 'Midnight Orchard',
+  slug: 'midnight-orchard',
+  headline: 'Midnight Orchard:\na world built for *one album.*',
   tagline:
-    "A full campaign for Tiffany Haddish's project: identity, film, and a rollout built to feel like one continuous story.",
-  client: 'Super King Markets',
+    "A full campaign for Wilder Grey's sophomore record: identity, film, and a rollout built to feel like one continuous story.",
+  client: 'Wilder Grey',
   year: '2026',
   location: 'Los Angeles, CA',
   services: ['brand', 'content', 'strategy'],
   duration: '2:14',
   story: [
     block(
-      "We produced a partnership with Tiffany Haddish, Super King Markets, and former California gubernatorial candidate Stephen J. Cloobeck called “Affordability Day”. ",
+      "Wilder Grey came to us with a record that didn't sound like anything else in her catalog: warmer, stranger, more nocturnal. The brief wasn't a rebrand. It was a request to build a world around one specific album, one that could disappear once the era ended.",
     ),
     block(
-      'Haddish and Cloobeck paid for groceries for everyone at the Altadena Super King location, to directly provide relief for families impacted by the Eaton Fire.',
+      'We spent the first two weeks just listening, to demos, to reference playlists, to the way she talked about the songs. "Midnight Orchard" became the throughline: something cultivated in the dark, half-wild, deliberately grown.',
     ),
     block(
-      "Cherryland coordinated the partnership logistics, ran production on-site, and handled all post-production and rollout on socials.",
+      "It's the first campaign where the visuals felt like they came from inside the songs, not on top of them.",
+      'blockquote',
     ),
     block(
-      'This partnership was featured on Jimmy Kimmel Live! during Tiffany Haddish’s appearance later that same month.',
+      'From there, everything (the typography, the color system, the tour visuals, the content calendar) got built from that one image. The film above was shot over three nights in a citrus grove outside Ojai, using only practical light and moonlight.',
     ),
   ],
   gallery: [],
@@ -39,8 +40,8 @@ export const sampleCaseStudy: CaseStudy = {
     { group: 'team', label: 'Creative direction', value: 'Fiona Grey' },
     { group: 'team', label: 'Production', value: 'Celeste Tauchar' },
     { group: 'team', label: 'Video direction', value: 'Cherryland Studio' },
-    { group: 'details', label: 'Location', value: 'Los Angeles, CA' },
-    { group: 'details', label: 'Shoot length', value: '1 day' },
+    { group: 'details', label: 'Location', value: 'Ojai, CA' },
+    { group: 'details', label: 'Shoot length', value: '3 nights' },
     { group: 'details', label: 'Deliverables', value: 'Film, photo, social' },
   ],
   next: null,

@@ -8,7 +8,7 @@
  * Images are not seeded; add them in the Studio.
  */
 import { createClient, type IdentifiedSanityDocumentStub } from '@sanity/client';
-import { fallbackAbout, fallbackServices, fallbackStops } from '../src/lib/fallback';
+import { fallbackAbout, fallbackHome, fallbackServices, fallbackStops } from '../src/lib/fallback';
 
 const withKeys = <T extends object>(prefix: string, items: T[]) =>
   items.map((item, i) => ({ _key: `${prefix}-${i + 1}`, ...item }));
@@ -57,7 +57,15 @@ export function buildDocuments(): IdentifiedSanityDocumentStub[] {
     crew: fallbackAbout.crew.map(({ id, name, role, bio }) => ({ _key: id, name, role, bio })),
   };
 
-  return [...services, roadMap, aboutPage];
+  const homePage = {
+    _id: 'homePage',
+    _type: 'homePage' as const,
+    eyebrow: fallbackHome.eyebrow,
+    headline: fallbackHome.headline,
+    intro: fallbackHome.intro,
+  };
+
+  return [...services, roadMap, aboutPage, homePage];
 }
 
 async function main() {

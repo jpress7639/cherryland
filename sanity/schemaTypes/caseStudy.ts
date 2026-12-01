@@ -36,8 +36,15 @@ export const caseStudy = defineType({
       options: { list: serviceOptions, layout: 'tags' },
     }),
     defineField({
+      name: 'videoFile',
+      title: 'Film (upload)',
+      type: 'file',
+      options: { accept: 'video/mp4,video/webm,video/quicktime' },
+      description: 'Upload the film here, or paste a link below. An upload wins if both are set.',
+    }),
+    defineField({
       name: 'videoUrl',
-      title: 'Film URL',
+      title: 'Film URL (optional)',
       type: 'url',
       description: 'Direct link to an MP4 (or other file the browser can play).',
       validation: (r) => r.uri({ scheme: ['https'] }),
@@ -113,6 +120,24 @@ export const caseStudy = defineType({
       ],
     }),
     defineField({ name: 'nextProject', type: 'reference', to: [{ type: 'caseStudy' }] }),
+    defineField({
+      name: 'featured',
+      title: 'Feature on the home page',
+      type: 'boolean',
+      initialValue: false,
+      description: 'Featured stories are shown first in the home page "Recent work" grid.',
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'Search description',
+      type: 'text',
+      rows: 2,
+      description: 'Shown in Google results and link previews. Falls back to the tagline.',
+      validation: (r) => r.max(200),
+    }),
+  ],
+  orderings: [
+    { title: 'Year, newest first', name: 'yearDesc', by: [{ field: 'year', direction: 'desc' }] },
   ],
   preview: { select: { title: 'title', subtitle: 'client', media: 'poster' } },
 });

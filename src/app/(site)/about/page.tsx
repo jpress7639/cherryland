@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { draftMode } from 'next/headers';
+import { CrewSlider } from '@/components/CrewSlider';
 import { Rich } from '@/components/Rich';
 import { getAboutPage } from '@/lib/content';
 
@@ -61,18 +62,7 @@ export default async function AboutPage() {
         <section className="crew">
           <div className="wrap">
             <h2 className="display crew__title">{about.crewHeading}</h2>
-            <ul className="crew__grid">
-              {about.crew.map((c) => (
-                <li key={c.id} className="crew__member">
-                  <div className="crew__photo">
-                    {c.photo && <Image src={c.photo} alt={c.name} fill sizes="(max-width: 700px) 100vw, 33vw" />}
-                  </div>
-                  <h3>{c.name}</h3>
-                  {c.role && <p className="crew__role">{c.role}</p>}
-                  {c.bio && <p className="crew__bio">{c.bio}</p>}
-                </li>
-              ))}
-            </ul>
+            <CrewSlider crew={about.crew} />
           </div>
         </section>
       )}

@@ -23,6 +23,23 @@ export const SERVICES_QUERY = defineQuery(`
   }
 `);
 
+export const HOME_QUERY = defineQuery(`
+  *[_type == "homePage"][0]{
+    eyebrow,
+    headline,
+    intro,
+    topics[]{ _key, label, "slug": page->slug.current },
+    slides[]->{
+      _id,
+      kind,
+      alt,
+      "image": image.asset->url,
+      "video": videoFile.asset->url,
+      "poster": poster.asset->url
+    }
+  }
+`);
+
 export const ROAD_MAP_QUERY = defineQuery(`
   *[_type == "roadMap"][0].stops[]{
     _key,
@@ -56,9 +73,10 @@ export const CASE_STUDY_QUERY = defineQuery(`
     year,
     location,
     services,
-    videoUrl,
+    "videoUrl": coalesce(videoFile.asset->url, videoUrl),
     "poster": poster.asset->url,
     duration,
+    seoDescription,
     story,
     gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },
     credits[]{ group, label, value },
@@ -67,12 +85,45 @@ export const CASE_STUDY_QUERY = defineQuery(`
 `);
 
 export const CASE_STUDIES_QUERY = defineQuery(`
-  *[_type == "caseStudy"] | order(year desc) {
+  *[_type == "caseStudy"] | order(coalesce(featured, false) desc, year desc) {
     title,
     "slug": slug.current,
     tagline,
     client,
     year,
     "poster": poster.asset->url
+  }
+`);
+
+export const PAGE_QUERY = defineQuery(`
+  *[_type == "page" && slug.current == $slug][0]{
+    title,
+    "slug": slug.current,
+    seoDescription,
+    hideFromSearch,
+    sections[]{
+      _key,
+      _type,
+      eyebrow,
+      headline,
+      body,
+      heading,
+      "image": image{ "url": asset->url, alt },
+      "src": image.asset->url,
+      alt,
+      caption,
+      width,
+      "media": media->{
+        kind,
+        alt,
+        caption,
+        "image": image.asset->url,
+        "video": videoFile.asset->url,
+        "poster": poster.asset->url
+      },
+      items[]{ _key, title, body },
+      buttonLabel,
+      buttonHref
+    }
   }
 `);

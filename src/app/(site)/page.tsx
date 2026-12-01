@@ -1,27 +1,34 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { draftMode } from 'next/headers';
+import { HeroSlider } from '@/components/HeroSlider';
 import { Rich } from '@/components/Rich';
-import { getCaseStudies } from '@/lib/content';
+import { getCaseStudies, getHome } from '@/lib/content';
 import { fallbackArtists, recentWorkSlots } from '@/lib/fallback';
 
 export default async function HomePage() {
   const { isEnabled } = await draftMode();
-  const cases = await getCaseStudies(isEnabled);
+  const [home, cases] = await Promise.all([getHome(isEnabled), getCaseStudies(isEnabled)]);
 
   return (
     <>
-      <section className="hero" id="services">
-        <div className="wrap">
-          <p className="hero__eyebrow">Creative Agency</p>
-          <h1 className="display hero__title">
-            <Rich text={'Welcome to\n*Cherryland.*'} />
-          </h1>
-          <p className="hero__lede">
-            We tell stories we&apos;re passionate about for those who are ready to challenge convention. No matter how
-            you roll the dice, your next move should include intention and strategy. Should tell a story.
-          </p>
-          <p className="hero__tags">Music • Brands • Politics</p>
+      <section className="hero hero--split" id="services">
+        <div className="wrap hero__grid">
+          <div className="hero__copy">
+            <p className="hero__eyebrow">{home.eyebrow}</p>
+            <h1 className="display hero__title">
+              <Rich text={home.headline} />
+            </h1>
+            <p className="hero__lede">{home.intro}</p>
+            <ul className="hero__topics" aria-label="Explore">
+              {home.topics.map((t) => (
+                <li key={t.id}>
+                  <Link href={t.href}>{t.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <HeroSlider slides={home.slides} />
         </div>
       </section>
 

@@ -1,10 +1,28 @@
 import { cache } from 'react';
 import type { CASE_STUDY_QUERYResult } from '../../sanity.types';
-import { fallbackAbout, fallbackServices, fallbackStops } from './fallback';
-import { ABOUT_QUERY, CASE_STUDIES_QUERY, CASE_STUDY_QUERY, ROAD_MAP_QUERY, SERVICES_QUERY } from './queries';
+import { fallbackAbout, fallbackHome, fallbackServices, fallbackStops } from './fallback';
+import {
+  ABOUT_QUERY,
+  CASE_STUDIES_QUERY,
+  CASE_STUDY_QUERY,
+  HOME_QUERY,
+  PAGE_QUERY,
+  ROAD_MAP_QUERY,
+  SERVICES_QUERY,
+} from './queries';
 import { fetchOptions, getClient } from './sanity';
 import { sampleCaseStudy } from './sampleCaseStudy';
-import type { AboutPage, CaseStudy, CaseStudyCard, MapStop, Service } from './types';
+import type {
+  AboutPage,
+  CaseStudy,
+  CaseStudyCard,
+  CustomPage,
+  HeroSlide,
+  HomeContent,
+  MapStop,
+  PageSection,
+  Service,
+} from './types';
 
 /**
  * Content access layer. Every page reads through here.
@@ -98,6 +116,36 @@ export const getRoadMap = cache(async (preview = false): Promise<MapStop[]> => {
   );
 });
 
+// ---------- home ----------
+
+export async function getHome(preview = false): Promise<HomeContent> {
+  const client = getClient(preview);
+  if (!client) return fallbackHome;
+
+  const row = await client.fetch(HOME_QUERY, {}, fetchOptions(['homePage', 'mediaItem'], preview));
+  if (!row) return fallbackHome;
+
+  const slides = (row.slides ?? []).flatMap((m): HeroSlide[] => {
+    if (!m) return []; // a referenced media item that was deleted or unpublished
+    if (m.kind === 'video') {
+      return m.video ? [{ id: m._id, kind: 'video', url: m.video, poster: orUndefined(m.poster), alt: orUndefined(m.alt) }] : [];
+    }
+    return m.image ? [{ id: m._id, kind: 'photo', url: m.image, alt: orUndefined(m.alt) }] : [];
+  });
+
+  return {
+    eyebrow: row.eyebrow ?? fallbackHome.eyebrow,
+    headline: row.headline,
+    intro: row.intro ?? fallbackHome.intro,
+    // Topics whose page was deleted or unpublished are dropped; with none left, the defaults apply
+    topics: (() => {
+      const topics = (row.topics ?? []).flatMap((t) => (t.slug ? [{ id: t._key, label: t.label, href: `/${t.slug}` }] : []));
+      return topics.length ? topics : fallbackHome.topics;
+    })(),
+    slides,
+  };
+}
+
 // ---------- about ----------
 
 export async function getAboutPage(preview = false): Promise<AboutPage> {
@@ -130,6 +178,7 @@ const toCaseStudy = (row: CaseStudyRow): CaseStudy => ({
   slug: row.slug,
   headline: orUndefined(row.headline),
   tagline: orUndefined(row.tagline),
+  description: orUndefined(row.seoDescription),
   client: orUndefined(row.client),
   year: orUndefined(row.year),
   location: orUndefined(row.location),
@@ -166,4 +215,82 @@ export async function getCaseStudies(preview = false): Promise<CaseStudyCard[]> 
     year: orUndefined(r.year),
     poster: orUndefined(r.poster),
   }));
+}
+
+// ---------- custom pages (created in the Studio) ----------
+
+export async function getPage(slug: string, preview = false): Promise<CustomPage | null> {
+  const client = getClient(preview);
+  if (!client) return null;
+
+  const row = await client.fetch(PAGE_QUERY, { slug }, fetchOptions(['page', `page:${slug}`], preview));
+  if (!row) return null;
+
+  const sections = (row.sections ?? []).flatMap((s): PageSection[] => {
+    switch (s._type) {
+      case 'heroSection':
+        return [
+          {
+            id: s._key,
+            type: 'hero',
+            eyebrow: orUndefined(s.eyebrow),
+            headline: s.headline,
+            body: orUndefined(s.body),
+            image: s.image?.url ? { url: s.image.url, alt: orUndefined(s.image.alt) } : undefined,
+          },
+        ];
+      case 'textSection':
+        return [{ id: s._key, type: 'text', heading: orUndefined(s.heading), body: s.body }];
+      case 'imageSection':
+        return s.src
+          ? [{ id: s._key, type: 'image', url: s.src, alt: s.alt, caption: orUndefined(s.caption), width: s.width ?? 'contained' }]
+          : [];
+      case 'mediaSection': {
+        const m = s.media;
+        const url = m?.kind === 'video' ? m.video : m?.image;
+        if (!m || !url) return [];
+        return [
+          {
+            id: s._key,
+            type: 'media',
+            kind: m.kind === 'video' ? 'video' : 'photo',
+            url,
+            poster: orUndefined(m.poster),
+            alt: m.alt ?? '',
+            caption: orUndefined(s.caption ?? m.caption),
+            width: s.width ?? 'contained',
+          },
+        ];
+      }
+      case 'columnsSection':
+        return [
+          {
+            id: s._key,
+            type: 'columns',
+            heading: orUndefined(s.heading),
+            items: s.items.map((i) => ({ id: i._key, title: i.title, body: i.body })),
+          },
+        ];
+      case 'ctaSection':
+        return [
+          {
+            id: s._key,
+            type: 'cta',
+            headline: s.headline,
+            buttonLabel: s.buttonLabel ?? 'Start a project',
+            buttonHref: s.buttonHref ?? '/contact',
+          },
+        ];
+      default:
+        return [];
+    }
+  });
+
+  return {
+    title: row.title,
+    slug: row.slug,
+    description: orUndefined(row.seoDescription),
+    hideFromSearch: row.hideFromSearch ?? false,
+    sections,
+  };
 }

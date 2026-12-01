@@ -1,0 +1,136 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import { PortableText, type PortableTextComponents } from '@portabletext/react';
+import type { PortableTextBlock } from '@portabletext/types';
+import type { PageSection } from '@/lib/types';
+import { Rich } from './Rich';
+
+const textComponents: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <p>{children}</p>,
+    blockquote: ({ children }) => <blockquote className="pull-quote">{children}</blockquote>,
+  },
+};
+
+const isExternal = (href: string) => /^https?:\/\//i.test(href);
+
+/** Renders the blocks of a page built in the Studio, in order. */
+export function PageSections({ sections }: { sections: PageSection[] }) {
+  // The first block becomes the page's <h1> when it's a hero; everything else uses <h2>
+  return (
+    <>
+      {sections.map((s, index) => {
+        switch (s.type) {
+          case 'hero':
+            return (
+              <section key={s.id} className="about-hero page-hero">
+                <div className="wrap">
+                  {s.eyebrow && <p className="eyebrow eyebrow--lg">{s.eyebrow}</p>}
+                  {index === 0 ? (
+                    <h1 className="display about-hero__title">
+                      <Rich text={s.headline} />
+                    </h1>
+                  ) : (
+                    <h2 className="display about-hero__title">
+                      <Rich text={s.headline} />
+                    </h2>
+                  )}
+                  {s.body && <p className="page-hero__body">{s.body}</p>}
+                </div>
+                {s.image && (
+                  <div className="about-hero__photo">
+                    <Image src={s.image.url} alt={s.image.alt ?? ''} fill priority={index === 0} sizes="100vw" />
+                  </div>
+                )}
+              </section>
+            );
+
+          case 'text':
+            return (
+              <section key={s.id} className="section page-text">
+                <div className="wrap page-text__inner">
+                  {s.heading && (
+                    <h2 className="display page-text__heading">
+                      <Rich text={s.heading} />
+                    </h2>
+                  )}
+                  <div className="page-text__body">
+                    <PortableText value={s.body as PortableTextBlock[]} components={textComponents} />
+                  </div>
+                </div>
+              </section>
+            );
+
+          case 'image':
+            return (
+              <figure key={s.id} className={`page-image page-image--${s.width}`}>
+                <div className={s.width === 'full' ? undefined : 'wrap'}>
+                  <div className="page-image__frame">
+                    <Image src={s.url} alt={s.alt} width={2000} height={1200} sizes="100vw" />
+                  </div>
+                  {s.caption && <figcaption>{s.caption}</figcaption>}
+                </div>
+              </figure>
+            );
+
+          case 'media':
+            return (
+              <figure key={s.id} className={`page-image page-image--${s.width}`}>
+                <div className={s.width === 'full' ? undefined : 'wrap'}>
+                  <div className="page-image__frame">
+                    {s.kind === 'video' ? (
+                      <video src={s.url} poster={s.poster} controls playsInline preload="metadata" aria-label={s.alt || undefined} />
+                    ) : (
+                      <Image src={s.url} alt={s.alt} width={2000} height={1200} sizes="100vw" />
+                    )}
+                  </div>
+                  {s.caption && <figcaption>{s.caption}</figcaption>}
+                </div>
+              </figure>
+            );
+
+          case 'columns':
+            return (
+              <section key={s.id} className="section page-columns">
+                <div className="wrap">
+                  {s.heading && (
+                    <h2 className="display page-columns__heading">
+                      <Rich text={s.heading} />
+                    </h2>
+                  )}
+                  <ul className={`page-columns__grid page-columns__grid--${s.items.length}`}>
+                    {s.items.map((item) => (
+                      <li key={item.id}>
+                        <h3>{item.title}</h3>
+                        <p>{item.body}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            );
+
+          case 'cta':
+            return (
+              <section key={s.id} className="cta cta--home">
+                <div className="wrap">
+                  <h2 className="display">
+                    <Rich text={s.headline} />
+                  </h2>
+                  {isExternal(s.buttonHref) ? (
+                    <a href={s.buttonHref} className="link-underline" target="_blank" rel="noreferrer">
+                      {s.buttonLabel} →
+                    </a>
+                  ) : (
+                    <Link href={s.buttonHref} className="link-underline">
+                      {s.buttonLabel} →
+                    </Link>
+                  )}
+                </div>
+              </section>
+            );
+        }
+      })}
+    </>
+  );
+}
