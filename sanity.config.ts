@@ -2,7 +2,7 @@ import { defineConfig } from 'sanity';
 import { structureTool } from 'sanity/structure';
 import { schemaTypes } from './sanity/schemaTypes';
 
-const SINGLETONS = ['roadMap', 'aboutPage'];
+const SINGLETONS = ['homePage', 'roadMap', 'aboutPage'];
 
 const previewUrl = (path: string) => {
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
@@ -24,6 +24,10 @@ export default defineConfig({
           .title('Content')
           .items([
             S.listItem()
+              .title('Home page')
+              .id('homePage')
+              .child(S.document().schemaType('homePage').documentId('homePage')),
+            S.listItem()
               .title('Road map')
               .id('roadMap')
               .child(S.document().schemaType('roadMap').documentId('roadMap')),
@@ -32,6 +36,24 @@ export default defineConfig({
               .id('aboutPage')
               .child(S.document().schemaType('aboutPage').documentId('aboutPage')),
             S.divider(),
+            S.listItem()
+              .title('Media hub')
+              .id('mediaHub')
+              .child(
+                S.list()
+                  .title('Media hub')
+                  .items([
+                    S.listItem().title('All media').child(S.documentTypeList('mediaItem').title('All media').defaultLayout('detail')),
+                    S.listItem()
+                      .title('Photos')
+                      .child(S.documentList().title('Photos').filter('_type == "mediaItem" && kind == "photo"').defaultLayout('detail')),
+                    S.listItem()
+                      .title('Videos')
+                      .child(S.documentList().title('Videos').filter('_type == "mediaItem" && kind == "video"').defaultLayout('detail')),
+                  ]),
+              ),
+            S.divider(),
+            S.documentTypeListItem('page').title('Pages'),
             S.documentTypeListItem('service').title('Services'),
             S.documentTypeListItem('caseStudy').title('Case studies'),
           ]),
@@ -39,7 +61,7 @@ export default defineConfig({
   ],
   schema: {
     types: schemaTypes,
-    // the road map and about page are singletons: no "create new" entry for it
+    // the home page, road map and about page are singletons: no "create new" entry for them
     templates: (templates) => templates.filter(({ schemaType }) => !SINGLETONS.includes(schemaType)),
   },
   document: {
@@ -53,7 +75,10 @@ export default defineConfig({
           return slug ? previewUrl(`/services/${slug}`) : prev;
         case 'caseStudy':
           return slug ? previewUrl(`/work/${slug}`) : prev;
+        case 'page':
+          return slug ? previewUrl(`/${slug}`) : prev;
         case 'roadMap':
+        case 'homePage':
           return previewUrl('/');
         case 'aboutPage':
           return previewUrl('/about');

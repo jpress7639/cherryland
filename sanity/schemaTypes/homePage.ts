@@ -15,7 +15,7 @@ export const homePage = defineType({
       initialValue: 'Welcome to\n*Cherryland.*',
       validation: (r) => r.required(),
     }),
-    defineField({ name: 'intro', type: 'text', rows: 4 }),
+    defineField({ name: 'intro', type: 'text', rows: 4, validation: (r) => r.required() }),
     defineField({
       name: 'topics',
       title: 'Topic links',
@@ -31,7 +31,10 @@ export const homePage = defineType({
             defineField({ name: 'label', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'page', type: 'reference', to: [{ type: 'page' }], validation: (r) => r.required() }),
           ],
-          preview: { select: { title: 'label', subtitle: 'page.slug.current' }, prepare: ({ title, subtitle }) => ({ title, subtitle: subtitle ? `/${subtitle}` : 'Choose a page' }) },
+          preview: {
+            select: { title: 'label', subtitle: 'page.slug.current' },
+            prepare: ({ title, subtitle }) => ({ title, subtitle: subtitle ? `/${subtitle}` : 'Choose a page' }),
+          },
         }),
       ],
     }),
