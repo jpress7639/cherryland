@@ -35,6 +35,7 @@ export default async function ServicePage({ params }: Props) {
           <h1 className="display service-hero__title">
             <Rich text={service.headline} />
           </h1>
+          {service.lede && <p className="lede">{service.lede}</p>}
         </div>
       </section>
 
@@ -77,6 +78,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="wrap">
           <div className="section-head">
             <h2 className="display">{service.samplesHeadline}</h2>
+            {service.samplesSub && <p className="lede">{service.samplesSub}</p>}
           </div>
           <ul className="sample-grid">
             {service.samples.map((s) => (
