@@ -227,6 +227,27 @@ img { display: block; max-width: 100%; }
 .hero__title { margin-top: clamp(20px, 3vw, 44px); font-size: clamp(44px, 7.3vw, 105px); letter-spacing: -0.01em; line-height: 1.05; font-weight: 400; color: var(--head); max-width: 9.5em; }
 .hero__lede { margin-top: clamp(20px, 2.4vw, 36px); max-width: 52ch; font-family: var(--font-mono), monospace; font-size: clamp(13px, 1.15vw, 16px); line-height: 1.7; color: #000; }
 
+/* ---------- homepage slider ---------- */
+
+.hero--split { padding-block: clamp(28px, 4vw, 64px) clamp(56px, 9vw, 140px); }
+.hero__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); align-items: stretch; }
+.hero--split .hero__title { font-size: clamp(40px, 5.6vw, 84px); max-width: 8em; }
+.hero__copy { display: flex; flex-direction: column; justify-content: center; }
+
+.hero-slider { position: relative; min-height: clamp(380px, 42vw, 640px); border-radius: 6px; overflow: hidden; background: #1c1412; isolation: isolate; }
+.hero-slider__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1400ms ease-in-out; }
+.hero-slider__slide[data-active='true'] { opacity: 1; z-index: 1; }
+.hero-slider__slide img, .hero-slider__slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-slider::after { content: ''; position: absolute; inset: 0; z-index: 2; background: rgba(143, 26, 44, 0.14); pointer-events: none; }
+
+@media (max-width: 900px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .hero-slider { min-height: 0; aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider__slide { transition: none; }
+}
+
 /* ---------- home topic links (Music / Brands / Politics) ---------- */
 .hero__topics {
   list-style: none; display: flex; width: 100%; max-width: 500px; margin-top: clamp(16px, 2vw, 28px);
