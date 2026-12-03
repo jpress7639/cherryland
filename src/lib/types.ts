@@ -106,5 +106,6 @@ export type HomeContent = {
   intro: string;
   /** Links under the intro. Each points at a one-off page (/music, /brands, /politics by default). */
   topics: { id: string; label: string; href: string }[];
+  selectedProjects?: { id: string; name: string; href?: string }[];
   slides: HeroSlide[];
 };

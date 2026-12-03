@@ -760,6 +760,9 @@ img {
   gap: 24px;
 }
 
+.artists__list a { color: inherit; text-decoration: none; }
+.artists__list a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
 .artists__sep {
   width: 28px;
   height: 28px;

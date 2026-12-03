@@ -10,6 +10,10 @@ export default async function HomePage() {
   const { isEnabled } = await draftMode();
   const [home, cases] = await Promise.all([getHome(isEnabled), getCaseStudies(isEnabled)]);
 
+  const projects = home.selectedProjects?.length
+    ? home.selectedProjects
+    : fallbackArtists.map((name) => ({ id: name, name, href: undefined as string | undefined }));
+
   return (
     <>
       <section className="hero hero--split" id="services">
@@ -35,10 +39,10 @@ export default async function HomePage() {
       <section className="artists" aria-label="Selected projects">
         <ul className="wrap artists__list">
           <li className="artists__lead">Selected Projects</li>
-          {fallbackArtists.map((name) => (
-            <li key={name}>
+          {projects.map((p) => (
+            <li key={p.id}>
               <span className="artists__sep" aria-hidden="true" />
-              {name}
+              {p.href ? <Link href={p.href}>{p.name}</Link> : p.name}
             </li>
           ))}
         </ul>

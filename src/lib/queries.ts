@@ -64,6 +64,7 @@ export const HOME_QUERY = defineQuery(`
     headline,
     intro,
     topics[]{ _key, label, "slug": page->slug.current },
+    selectedProjects[]{ _key, name, "slug": caseStudy->slug.current },
     slides[]->{
       _id,
       kind,

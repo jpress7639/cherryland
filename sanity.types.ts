@@ -13,177 +13,6 @@
  */
 
 // Source: schema.json
-export type CaseStudy = {
-  _id: string;
-  _type: "caseStudy";
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  title: string;
-  slug: Slug;
-  headline?: string;
-  tagline?: string;
-  client?: string;
-  year?: string;
-  location?: string;
-  services?: Array<string>;
-  videoFile?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
-    };
-    media?: unknown;
-    _type: "file";
-  };
-  videoUrl?: string;
-  poster?: {
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    _type: "image";
-  };
-  duration?: string;
-  story?: Array<{
-    children?: Array<{
-      marks?: Array<string>;
-      text?: string;
-      _type: "span";
-      _key: string;
-    }>;
-    style?: "normal" | "blockquote";
-    listItem?: never;
-    markDefs?: null;
-    level?: number;
-    _type: "block";
-    _key: string;
-  }>;
-  sections?: Array<{
-    heading?: string;
-    body: Array<{
-      children?: Array<{
-        marks?: Array<string>;
-        text?: string;
-        _type: "span";
-        _key: string;
-      }>;
-      style?: "normal" | "blockquote";
-      listItem?: never;
-      markDefs?: null;
-      level?: number;
-      _type: "block";
-      _key: string;
-    }>;
-    _type: "textSection";
-    _key: string;
-  } | {
-    image: {
-      asset?: {
-        _ref: string;
-        _type: "reference";
-        _weak?: boolean;
-        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-      };
-      media?: unknown;
-      hotspot?: SanityImageHotspot;
-      crop?: SanityImageCrop;
-      _type: "image";
-    };
-    alt: string;
-    caption?: string;
-    width?: "contained" | "full";
-    _type: "imageSection";
-    _key: string;
-  } | {
-    media: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "mediaItem";
-    };
-    caption?: string;
-    width?: "contained" | "full";
-    _type: "mediaSection";
-    _key: string;
-  } | {
-    heading?: string;
-    gallery: Array<{
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      _key: string;
-      [internalGroqTypeReferenceTo]?: "mediaItem";
-    }>;
-    perRow?: 2 | 3 | 4;
-    _type: "gallerySection";
-    _key: string;
-  } | {
-    heading?: string;
-    links: Array<{
-      url: string;
-      caption?: string;
-      _type: "embedLink";
-      _key: string;
-    }>;
-    perRow?: 1 | 2 | 3;
-    _type: "embedSection";
-    _key: string;
-  } | {
-    heading?: string;
-    items: Array<{
-      title: string;
-      body: string;
-      _type: "column";
-      _key: string;
-    }>;
-    _type: "columnsSection";
-    _key: string;
-  } | {
-    headline: string;
-    buttonLabel?: string;
-    buttonHref?: string;
-    _type: "ctaSection";
-    _key: string;
-  }>;
-  gallery?: Array<{
-    asset?: {
-      _ref: string;
-      _type: "reference";
-      _weak?: boolean;
-      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
-    };
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt: string;
-    caption?: string;
-    size?: "half" | "third" | "full";
-    _type: "image";
-    _key: string;
-  }>;
-  credits?: Array<{
-    group?: "team" | "details";
-    label: string;
-    value: string;
-    _key: string;
-  }>;
-  nextProject?: {
-    _ref: string;
-    _type: "reference";
-    _weak?: boolean;
-    [internalGroqTypeReferenceTo]?: "caseStudy";
-  };
-  featured?: boolean;
-  seoDescription?: string;
-};
-
 export type AboutPage = {
   _id: string;
   _type: "aboutPage";
@@ -426,6 +255,17 @@ export type HomePage = {
     _type: "topic";
     _key: string;
   }>;
+  selectedProjects?: Array<{
+    name: string;
+    caseStudy?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "caseStudy";
+    };
+    _type: "selectedProject";
+    _key: string;
+  }>;
   slides?: Array<{
     _ref: string;
     _type: "reference";
@@ -433,6 +273,177 @@ export type HomePage = {
     _key: string;
     [internalGroqTypeReferenceTo]?: "mediaItem";
   }>;
+};
+
+export type CaseStudy = {
+  _id: string;
+  _type: "caseStudy";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title: string;
+  slug: Slug;
+  headline?: string;
+  tagline?: string;
+  client?: string;
+  year?: string;
+  location?: string;
+  services?: Array<string>;
+  videoFile?: {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.fileAsset";
+    };
+    media?: unknown;
+    _type: "file";
+  };
+  videoUrl?: string;
+  poster?: {
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  duration?: string;
+  story?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "blockquote";
+    listItem?: never;
+    markDefs?: null;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  sections?: Array<{
+    heading?: string;
+    body: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "blockquote";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    _type: "textSection";
+    _key: string;
+  } | {
+    image: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    alt: string;
+    caption?: string;
+    width?: "contained" | "full";
+    _type: "imageSection";
+    _key: string;
+  } | {
+    media: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    };
+    caption?: string;
+    width?: "contained" | "full";
+    _type: "mediaSection";
+    _key: string;
+  } | {
+    heading?: string;
+    gallery: Array<{
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      _key: string;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    }>;
+    perRow?: 2 | 3 | 4;
+    _type: "gallerySection";
+    _key: string;
+  } | {
+    heading?: string;
+    links: Array<{
+      url: string;
+      caption?: string;
+      _type: "embedLink";
+      _key: string;
+    }>;
+    perRow?: 1 | 2 | 3;
+    _type: "embedSection";
+    _key: string;
+  } | {
+    heading?: string;
+    items: Array<{
+      title: string;
+      body: string;
+      _type: "column";
+      _key: string;
+    }>;
+    _type: "columnsSection";
+    _key: string;
+  } | {
+    headline: string;
+    buttonLabel?: string;
+    buttonHref?: string;
+    _type: "ctaSection";
+    _key: string;
+  }>;
+  gallery?: Array<{
+    asset?: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+    };
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt: string;
+    caption?: string;
+    size?: "half" | "third" | "full";
+    _type: "image";
+    _key: string;
+  }>;
+  credits?: Array<{
+    group?: "team" | "details";
+    label: string;
+    value: string;
+    _key: string;
+  }>;
+  nextProject?: {
+    _ref: string;
+    _type: "reference";
+    _weak?: boolean;
+    [internalGroqTypeReferenceTo]?: "caseStudy";
+  };
+  featured?: boolean;
+  seoDescription?: string;
 };
 
 export type Page = {
@@ -718,7 +729,7 @@ export type SanityAssetSourceData = {
   url?: string;
 };
 
-export type AllSanitySchemaTypes = CaseStudy | AboutPage | RoadMap | Service | HomePage | Page | MediaItem | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageHotspot | SanityImageCrop | SanityFileAsset | SanityImageAsset | SanityImageMetadata | Geopoint | Slug | SanityAssetSourceData;
+export type AllSanitySchemaTypes = AboutPage | RoadMap | Service | HomePage | CaseStudy | Page | MediaItem | SanityImagePaletteSwatch | SanityImagePalette | SanityImageDimensions | SanityImageHotspot | SanityImageCrop | SanityFileAsset | SanityImageAsset | SanityImageMetadata | Geopoint | Slug | SanityAssetSourceData;
 export declare const internalGroqTypeReferenceTo: unique symbol;
 // Source: ./src/lib/queries.ts
 // Variable: SERVICES_QUERY
@@ -929,7 +940,7 @@ export type SERVICES_QUERYResult = Array<{
   ctaHeadline: string;
 }>;
 // Variable: HOME_QUERY
-// Query: *[_type == "homePage"][0]{    eyebrow,    headline,    intro,    topics[]{ _key, label, "slug": page->slug.current },    slides[]->{      _id,      kind,      alt,      "image": image.asset->url,      "video": videoFile.asset->url,      "poster": poster.asset->url    }  }
+// Query: *[_type == "homePage"][0]{    eyebrow,    headline,    intro,    topics[]{ _key, label, "slug": page->slug.current },    selectedProjects[]{ _key, name, "slug": caseStudy->slug.current },    slides[]->{      _id,      kind,      alt,      "image": image.asset->url,      "video": videoFile.asset->url,      "poster": poster.asset->url    }  }
 export type HOME_QUERYResult = {
   eyebrow: string | null;
   headline: string;
@@ -938,6 +949,11 @@ export type HOME_QUERYResult = {
     _key: string;
     label: string;
     slug: string;
+  }> | null;
+  selectedProjects: Array<{
+    _key: string;
+    name: string;
+    slug: string | null;
   }> | null;
   slides: Array<{
     _id: string;
@@ -1420,7 +1436,7 @@ import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
     "\n  *[_type == \"service\"] | order(order asc) {\n    \"slug\": slug.current,\n    order,\n    name,\n    accent,\n    blurb,\n    headline,\n    lede,\n    \"featureImage\": featureImage{ \"url\": asset->url, alt },\n    overviewHeadline,\n    overviewBody,\n    includes[]{ title, body },\n    samplesHeadline,\n    samplesSub,\n    samples[]{ title, label, link, \"image\": image.asset->url },\n    steps[]{ title, body },\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      perRow,\n      \"gallery\": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    ctaHeadline\n  }\n": SERVICES_QUERYResult;
-    "\n  *[_type == \"homePage\"][0]{\n    eyebrow,\n    headline,\n    intro,\n    topics[]{ _key, label, \"slug\": page->slug.current },\n    slides[]->{\n      _id,\n      kind,\n      alt,\n      \"image\": image.asset->url,\n      \"video\": videoFile.asset->url,\n      \"poster\": poster.asset->url\n    }\n  }\n": HOME_QUERYResult;
+    "\n  *[_type == \"homePage\"][0]{\n    eyebrow,\n    headline,\n    intro,\n    topics[]{ _key, label, \"slug\": page->slug.current },\n    selectedProjects[]{ _key, name, \"slug\": caseStudy->slug.current },\n    slides[]->{\n      _id,\n      kind,\n      alt,\n      \"image\": image.asset->url,\n      \"video\": videoFile.asset->url,\n      \"poster\": poster.asset->url\n    }\n  }\n": HOME_QUERYResult;
     "\n  *[_type == \"roadMap\"][0].stops[]{\n    _key,\n    x,\n    y,\n    labelSide,\n    \"label\": coalesce(label, service->name),\n    \"blurb\": coalesce(blurb, service->blurb),\n    \"accent\": coalesce(accent, service->accent),\n    \"href\": select(defined(service) => \"/services/\" + service->slug.current, href)\n  }\n": ROAD_MAP_QUERYResult;
     "\n  *[_type == \"aboutPage\"][0]{\n    headline,\n    \"heroImage\": heroImage{ \"url\": asset->url, alt },\n    founders[]{ _key, name, role, bio },\n    crewHeading,\n    crew[]{ _key, name, role, bio, \"photo\": photo.asset->url }\n  }\n": ABOUT_QUERYResult;
     "\n  *[_type == \"caseStudy\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    headline,\n    tagline,\n    client,\n    year,\n    location,\n    services,\n    \"videoUrl\": coalesce(videoFile.asset->url, videoUrl),\n    \"poster\": poster.asset->url,\n    duration,\n    seoDescription,\n    story,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      perRow,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      \"gallery\": gallery[]->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    gallery[]{ \"url\": asset->url, alt, caption, \"size\": coalesce(size, \"half\") },\n    credits[]{ group, label, value },\n    \"next\": nextProject->{ title, \"slug\": slug.current, tagline }\n  }\n": CASE_STUDY_QUERYResult;

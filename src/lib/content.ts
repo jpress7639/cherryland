@@ -200,18 +200,18 @@ export const getRoadMap = cache(async (preview = false): Promise<MapStop[]> => {
   return rows.flatMap((row, i): MapStop[] =>
     row.label && row.href && row.accent
       ? [
-          {
-            id: row._key,
-            label: row.label,
-            tag: `${pad(i + 1)} — ${row.label}`,
-            blurb: row.blurb ?? '',
-            href: row.href,
-            accent: row.accent,
-            x: row.x,
-            y: row.y,
-            labelSide: row.labelSide,
-          },
-        ]
+        {
+          id: row._key,
+          label: row.label,
+          tag: `${pad(i + 1)} — ${row.label}`,
+          blurb: row.blurb ?? '',
+          href: row.href,
+          accent: row.accent,
+          x: row.x,
+          y: row.y,
+          labelSide: row.labelSide,
+        },
+      ]
       : [],
   );
 });
@@ -222,7 +222,7 @@ export async function getHome(preview = false): Promise<HomeContent> {
   const client = getClient(preview);
   if (!client) return fallbackHome;
 
-  const row = await client.fetch(HOME_QUERY, {}, fetchOptions(['homePage', 'mediaItem'], preview));
+  const row = await client.fetch(HOME_QUERY, {}, fetchOptions(['homePage', 'mediaItem', 'caseStudy'], preview));
   if (!row) return fallbackHome;
 
   const slides = (row.slides ?? []).flatMap((m): HeroSlide[] => {
@@ -242,6 +242,11 @@ export async function getHome(preview = false): Promise<HomeContent> {
       const topics = (row.topics ?? []).flatMap((t) => (t.slug ? [{ id: t._key, label: t.label, href: `/${t.slug}` }] : []));
       return topics.length ? topics : fallbackHome.topics;
     })(),
+    selectedProjects: (row.selectedProjects ?? []).map((p) => ({
+      id: p._key,
+      name: p.name,
+      href: p.slug ? `/work/${p.slug}` : undefined,
+    })),
     slides,
   };
 }

@@ -39,6 +39,33 @@ export const homePage = defineType({
       ],
     }),
     defineField({
+      name: 'selectedProjects',
+      title: 'Selected projects strip',
+      type: 'array',
+      description:
+        'The row of names with cherries between them under the header. Each name can link to a case study. Leave empty to use the defaults (no links).',
+      validation: (r) => r.max(8),
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'selectedProject',
+          fields: [
+            defineField({ name: 'name', type: 'string', validation: (r) => r.required() }),
+            defineField({
+              name: 'caseStudy',
+              title: 'Links to case study (optional)',
+              type: 'reference',
+              to: [{ type: 'caseStudy' }],
+            }),
+          ],
+          preview: {
+            select: { title: 'name', subtitle: 'caseStudy.title' },
+            prepare: ({ title, subtitle }) => ({ title, subtitle: subtitle ? `→ ${subtitle}` : 'No link' }),
+          },
+        }),
+      ],
+    }),
+    defineField({
       name: 'slides',
       title: 'Header slider',
       type: 'array',
