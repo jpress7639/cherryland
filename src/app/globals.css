@@ -1256,7 +1256,7 @@ img {
 
 /* breathing room around text blocks and between paragraphs */
 .page-text {
-  padding-block: clamp(32px, 3vw, 56px);
+  padding-block: clamp(32px, 4vw, 56px);
 }
 
 .page-text__body p {
@@ -2137,7 +2137,7 @@ img {
 
 /* ---------- Studio text blocks: narrower column, more air ---------- */
 .page-text {
-  padding-block: clamp(12px, 2vw, 32px);
+  padding-block: clamp(12px, 2vw, 32px) clamp(48px, 7vw, 112px);
 }
 
 .page-text .page-text__inner {
@@ -2162,7 +2162,7 @@ img {
 
 /* ---------- page hero: text left, photo right ---------- */
 .page-hero {
-  padding-block: clamp(28px, 4vw, 64px) clamp(40px, 6vw, 96px);
+  padding-block: clamp(8px, 1.2vw, 20px) clamp(40px, 6vw, 96px);
 }
 
 .page-hero .about-hero__title {
@@ -2206,4 +2206,54 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+}
+
+/* ---------- Studio columns block: boxed grid (matches service "includes") ---------- */
+.page-columns__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  counter-reset: col;
+}
+
+.page-columns__grid--3 { grid-template-columns: repeat(3, 1fr); }
+.page-columns__grid--4 { grid-template-columns: repeat(4, 1fr); }
+
+.page-columns__grid li {
+  position: relative;
+  padding: 30px 26px;
+  min-height: 150px;
+  box-shadow: 0 0 0 0.5px var(--line);
+}
+
+.page-columns__grid li::before {
+  counter-increment: col;
+  content: counter(col, decimal-leading-zero);
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.page-columns__grid h3 {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 19px;
+  color: var(--head);
+}
+
+.page-columns__grid p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #3f0e17;
 }

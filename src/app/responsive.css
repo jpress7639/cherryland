@@ -285,3 +285,18 @@
     margin-top: 0;
   }
 }
+
+@media (max-width: 900px) {
+  .page-columns__grid--3,
+  .page-columns__grid--4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .page-columns__grid,
+  .page-columns__grid--3,
+  .page-columns__grid--4 {
+    grid-template-columns: 1fr;
+  }
+}
