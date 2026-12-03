@@ -624,3 +624,13 @@ img { display: block; max-width: 100%; }
 
 /* overview section layout adjustment when there are no includes */
 .overview__inner:not(:has(.includes)) .overview__intro { flex-basis: 640px; }
+
+/* ---------- media gallery block ---------- */
+.page-gallery__grid { list-style: none; display: grid; gap: clamp(12px, 1.6vw, 24px); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.page-gallery__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.page-gallery__grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.page-gallery__frame { position: relative; aspect-ratio: 4 / 5; border-radius: 6px; overflow: hidden; background: #1c1412; }
+.page-gallery__frame img, .page-gallery__frame video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.page-gallery__caption { margin-top: 10px; font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+@media (max-width: 900px) { .page-gallery__grid, .page-gallery__grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .page-gallery__grid, .page-gallery__grid--2, .page-gallery__grid--4 { grid-template-columns: 1fr; } }
