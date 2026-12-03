@@ -25,24 +25,26 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
           case 'hero':
             return (
               <section key={s.id} className="about-hero page-hero">
-                <div className="wrap">
-                  {s.eyebrow && <p className="eyebrow eyebrow--lg">{s.eyebrow}</p>}
-                  {index === 0 ? (
-                    <h1 className="display about-hero__title">
-                      <Rich text={s.headline} />
-                    </h1>
-                  ) : (
-                    <h2 className="display about-hero__title">
-                      <Rich text={s.headline} />
-                    </h2>
-                  )}
-                  {s.body && <p className="page-hero__body">{s.body}</p>}
-                </div>
-                {s.image && (
-                  <div className="about-hero__photo">
-                    <Image src={s.image.url} alt={s.image.alt ?? ''} fill priority={index === 0} sizes="100vw" />
+                <div className={s.image ? 'wrap hero__grid' : 'wrap'}>
+                  <div className="hero__copy">
+                    {s.eyebrow && <p className="eyebrow eyebrow--lg">{s.eyebrow}</p>}
+                    {index === 0 ? (
+                      <h1 className="display about-hero__title">
+                        <Rich text={s.headline} />
+                      </h1>
+                    ) : (
+                      <h2 className="display about-hero__title">
+                        <Rich text={s.headline} />
+                      </h2>
+                    )}
+                    {s.body && <p className="page-hero__body">{s.body}</p>}
                   </div>
-                )}
+                  {s.image && (
+                    <div className="page-hero__photo">
+                      <Image src={s.image.url} alt={s.image.alt ?? ''} fill priority={index === 0} sizes="(max-width: 900px) 100vw, 50vw" />
+                    </div>
+                  )}
+                </div>
               </section>
             );
 
