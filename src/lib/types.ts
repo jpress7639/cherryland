@@ -81,6 +81,7 @@ export type PageSection =
   | { id: string; type: 'text'; heading?: string; body: NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']> }
   | { id: string; type: 'image'; url: string; alt: string; caption?: string; width: 'contained' | 'full' }
   | { id: string; type: 'media'; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string; width: 'contained' | 'full' }
+  | { id: string; type: 'gallery'; heading?: string; perRow: 2 | 3 | 4; items: { id: string; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string }[] }
   | { id: string; type: 'columns'; heading?: string; items: { id: string; title: string; body: string }[] }
   | { id: string; type: 'cta'; headline: string; buttonLabel: string; buttonHref: string };
 

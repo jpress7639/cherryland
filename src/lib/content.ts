@@ -100,18 +100,18 @@ export const getRoadMap = cache(async (preview = false): Promise<MapStop[]> => {
   return rows.flatMap((row, i): MapStop[] =>
     row.label && row.href && row.accent
       ? [
-          {
-            id: row._key,
-            label: row.label,
-            tag: `${pad(i + 1)} — ${row.label}`,
-            blurb: row.blurb ?? '',
-            href: row.href,
-            accent: row.accent,
-            x: row.x,
-            y: row.y,
-            labelSide: row.labelSide,
-          },
-        ]
+        {
+          id: row._key,
+          label: row.label,
+          tag: `${pad(i + 1)} — ${row.label}`,
+          blurb: row.blurb ?? '',
+          href: row.href,
+          accent: row.accent,
+          x: row.x,
+          y: row.y,
+          labelSide: row.labelSide,
+        },
+      ]
       : [],
   );
 });
@@ -261,6 +261,24 @@ export async function getPage(slug: string, preview = false): Promise<CustomPage
             width: s.width ?? 'contained',
           },
         ];
+      }
+      case 'gallerySection': {
+        const items = (s.gallery ?? []).flatMap((m) => {
+          if (!m) return []; // deleted or unpublished item
+          const url = m.kind === 'video' ? m.video : m.image;
+          if (!url) return [];
+          return [{
+            id: m._id,
+            kind: (m.kind === 'video' ? 'video' : 'photo') as 'photo' | 'video',
+            url,
+            poster: orUndefined(m.poster),
+            alt: m.alt ?? '',
+            caption: orUndefined(m.caption),
+          }];
+        });
+        return items.length
+          ? [{ id: s._key, type: 'gallery', heading: orUndefined(s.heading), perRow: (s.perRow ?? 3) as 2 | 3 | 4, items }]
+          : [];
       }
       case 'columnsSection':
         return [

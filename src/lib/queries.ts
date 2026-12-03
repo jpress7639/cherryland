@@ -121,6 +121,16 @@ export const PAGE_QUERY = defineQuery(`
         "video": videoFile.asset->url,
         "poster": poster.asset->url
       },
+      perRow,
+        "gallery": gallery[]->{
+         _id,
+         kind,
+         alt,
+         caption,
+         "image": image.asset->url,
+         "video": videoFile.asset->url,
+         "poster": poster.asset->url
+        },
       items[]{ _key, title, body },
       buttonLabel,
       buttonHref

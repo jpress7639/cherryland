@@ -89,6 +89,33 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
               </figure>
             );
 
+          case 'gallery':
+            return (
+              <section key={s.id} className="section page-gallery">
+                <div className="wrap">
+                  {s.heading && (
+                    <h2 className="display page-columns__heading">
+                      <Rich text={s.heading} />
+                    </h2>
+                  )}
+                  <ul className={`page-gallery__grid page-gallery__grid--${s.perRow}`}>
+                    {s.items.map((item) => (
+                      <li key={item.id}>
+                        <div className="page-gallery__frame">
+                          {item.kind === 'video' ? (
+                            <video src={item.url} poster={item.poster} controls playsInline preload="metadata" aria-label={item.alt || undefined} />
+                          ) : (
+                            <Image src={item.url} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                          )}
+                        </div>
+                        {item.caption && <p className="page-gallery__caption">{item.caption}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            );
+
           case 'columns':
             return (
               <section key={s.id} className="section page-columns">

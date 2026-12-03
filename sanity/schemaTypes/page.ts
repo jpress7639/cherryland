@@ -124,6 +124,36 @@ export const page = defineType({
         }),
         defineArrayMember({
           type: 'object',
+          name: 'gallerySection',
+          title: 'Media gallery (several items from media hub)',
+          fields: [
+            defineField({ name: 'heading', type: 'string', description: headlineHelp }),
+            defineField({
+              name: 'gallery',
+              title: 'Items',
+              type: 'array',
+              description: 'Pick photos and videos from the media hub. Drag to reorder.',
+              validation: (r) => r.required().min(1).max(24),
+              of: [defineArrayMember({ type: 'reference', to: [{ type: 'mediaItem' }] })],
+            }),
+            defineField({
+              name: 'perRow',
+              title: 'Items per row',
+              type: 'number',
+              initialValue: 3,
+              options: { list: [2, 3, 4], layout: 'radio', direction: 'horizontal' },
+            }),
+          ],
+          preview: {
+            select: { title: 'heading', count: 'gallery' },
+            prepare: ({ title, count }) => ({
+              title: String(title ?? 'Media gallery').replace(/\*/g, ''),
+              subtitle: `Gallery, ${Array.isArray(count) ? count.length : 0} items`,
+            }),
+          },
+        }),
+        defineArrayMember({
+          type: 'object',
           name: 'columnsSection',
           title: 'Columns (2 to 4 items)',
           fields: [

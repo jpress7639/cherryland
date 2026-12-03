@@ -239,7 +239,7 @@ export type HomePage = {
   _rev: string;
   eyebrow?: string;
   headline: string;
-  intro?: string;
+  intro: string;
   topics?: Array<{
     label: string;
     page: {
@@ -335,6 +335,18 @@ export type Page = {
     caption?: string;
     width?: "contained" | "full";
     _type: "mediaSection";
+    _key: string;
+  } | {
+    heading?: string;
+    gallery: Array<{
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      _key: string;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    }>;
+    perRow?: 2 | 3 | 4;
+    _type: "gallerySection";
     _key: string;
   } | {
     heading?: string;
@@ -561,7 +573,7 @@ export type SERVICES_QUERYResult = Array<{
 export type HOME_QUERYResult = {
   eyebrow: string | null;
   headline: string;
-  intro: string | null;
+  intro: string;
   topics: Array<{
     _key: string;
     label: string;
@@ -668,7 +680,7 @@ export type CASE_STUDIES_QUERYResult = Array<{
   poster: string | null;
 }>;
 // Variable: PAGE_QUERY
-// Query: *[_type == "page" && slug.current == $slug][0]{    title,    "slug": slug.current,    seoDescription,    hideFromSearch,    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      items[]{ _key, title, body },      buttonLabel,      buttonHref    }  }
+// Query: *[_type == "page" && slug.current == $slug][0]{    title,    "slug": slug.current,    seoDescription,    hideFromSearch,    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      perRow,        "gallery": gallery[]->{         _id,         kind,         alt,         caption,         "image": image.asset->url,         "video": videoFile.asset->url,         "poster": poster.asset->url        },      items[]{ _key, title, body },      buttonLabel,      buttonHref    }  }
 export type PAGE_QUERYResult = {
   title: string;
   slug: string;
@@ -687,6 +699,8 @@ export type PAGE_QUERYResult = {
     caption: null;
     width: null;
     media: null;
+    perRow: null;
+    gallery: null;
     items: Array<{
       _key: string;
       title: string;
@@ -707,9 +721,37 @@ export type PAGE_QUERYResult = {
     caption: null;
     width: null;
     media: null;
+    perRow: null;
+    gallery: null;
     items: null;
     buttonLabel: string | null;
     buttonHref: string | null;
+  } | {
+    _key: string;
+    _type: "gallerySection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    media: null;
+    perRow: 2 | 3 | 4 | null;
+    gallery: Array<{
+      _id: string;
+      kind: "photo" | "video";
+      alt: string | null;
+      caption: string | null;
+      image: string | null;
+      video: string | null;
+      poster: string | null;
+    }>;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
   } | {
     _key: string;
     _type: "heroSection";
@@ -726,6 +768,8 @@ export type PAGE_QUERYResult = {
     caption: null;
     width: null;
     media: null;
+    perRow: null;
+    gallery: null;
     items: null;
     buttonLabel: null;
     buttonHref: null;
@@ -745,6 +789,8 @@ export type PAGE_QUERYResult = {
     caption: string | null;
     width: "contained" | "full" | null;
     media: null;
+    perRow: null;
+    gallery: null;
     items: null;
     buttonLabel: null;
     buttonHref: null;
@@ -768,6 +814,8 @@ export type PAGE_QUERYResult = {
       video: string | null;
       poster: string | null;
     };
+    perRow: null;
+    gallery: null;
     items: null;
     buttonLabel: null;
     buttonHref: null;
@@ -797,6 +845,8 @@ export type PAGE_QUERYResult = {
     caption: null;
     width: null;
     media: null;
+    perRow: null;
+    gallery: null;
     items: null;
     buttonLabel: null;
     buttonHref: null;
@@ -813,6 +863,6 @@ declare module "@sanity/client" {
     "\n  *[_type == \"aboutPage\"][0]{\n    headline,\n    \"heroImage\": heroImage{ \"url\": asset->url, alt },\n    founders[]{ _key, name, role, bio },\n    crewHeading,\n    crew[]{ _key, name, role, bio, \"photo\": photo.asset->url }\n  }\n": ABOUT_QUERYResult;
     "\n  *[_type == \"caseStudy\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    headline,\n    tagline,\n    client,\n    year,\n    location,\n    services,\n    \"videoUrl\": coalesce(videoFile.asset->url, videoUrl),\n    \"poster\": poster.asset->url,\n    duration,\n    seoDescription,\n    story,\n    gallery[]{ \"url\": asset->url, alt, caption, \"size\": coalesce(size, \"half\") },\n    credits[]{ group, label, value },\n    \"next\": nextProject->{ title, \"slug\": slug.current, tagline }\n  }\n": CASE_STUDY_QUERYResult;
     "\n  *[_type == \"caseStudy\"] | order(coalesce(featured, false) desc, year desc) {\n    title,\n    \"slug\": slug.current,\n    tagline,\n    client,\n    year,\n    \"poster\": poster.asset->url\n  }\n": CASE_STUDIES_QUERYResult;
-    "\n  *[_type == \"page\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    seoDescription,\n    hideFromSearch,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    }\n  }\n": PAGE_QUERYResult;
+    "\n  *[_type == \"page\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    seoDescription,\n    hideFromSearch,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      perRow,\n        \"gallery\": gallery[]->{\n         _id,\n         kind,\n         alt,\n         caption,\n         \"image\": image.asset->url,\n         \"video\": videoFile.asset->url,\n         \"poster\": poster.asset->url\n        },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    }\n  }\n": PAGE_QUERYResult;
   }
 }
