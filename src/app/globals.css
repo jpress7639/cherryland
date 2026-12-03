@@ -621,3 +621,6 @@ img { display: block; max-width: 100%; }
 .embed-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 900px) { .embed-grid, .embed-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .embed-grid, .embed-grid--2 { grid-template-columns: 1fr; } }
+
+/* overview section layout adjustment when there are no includes */
+.overview__inner:not(:has(.includes)) .overview__intro { flex-basis: 640px; }

@@ -21,6 +21,7 @@ export type Service = {
   samples: { title: string; label: string; image?: string; link?: string }[];
   steps: { title: string; body: string }[];
   ctaHeadline: string;
+  sections?: PageSection[];
 };
 
 /** A stop on the road map. Coordinates are in the 1440 x 420 SVG viewBox. */

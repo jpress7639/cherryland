@@ -199,7 +199,7 @@ export type Service = {
   };
   overviewHeadline: string;
   overviewBody: string;
-  includes: Array<{
+  includes?: Array<{
     title: string;
     body: string;
     _key: string;
@@ -224,9 +224,96 @@ export type Service = {
     link?: string;
     _key: string;
   }>;
-  steps: Array<{
+  steps?: Array<{
     title: string;
     body: string;
+    _key: string;
+  }>;
+  sections?: Array<{
+    heading?: string;
+    body: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "blockquote";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    _type: "textSection";
+    _key: string;
+  } | {
+    image: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    alt: string;
+    caption?: string;
+    width?: "contained" | "full";
+    _type: "imageSection";
+    _key: string;
+  } | {
+    media: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    };
+    caption?: string;
+    width?: "contained" | "full";
+    _type: "mediaSection";
+    _key: string;
+  } | {
+    heading?: string;
+    gallery: Array<{
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      _key: string;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    }>;
+    perRow?: 2 | 3 | 4;
+    _type: "gallerySection";
+    _key: string;
+  } | {
+    heading?: string;
+    links: Array<{
+      url: string;
+      caption?: string;
+      _type: "embedLink";
+      _key: string;
+    }>;
+    perRow?: 1 | 2 | 3;
+    _type: "embedSection";
+    _key: string;
+  } | {
+    heading?: string;
+    items: Array<{
+      title: string;
+      body: string;
+      _type: "column";
+      _key: string;
+    }>;
+    _type: "columnsSection";
+    _key: string;
+  } | {
+    headline: string;
+    buttonLabel?: string;
+    buttonHref?: string;
+    _type: "ctaSection";
     _key: string;
   }>;
   ctaHeadline: string;
@@ -548,7 +635,7 @@ export type AllSanitySchemaTypes = CaseStudy | AboutPage | RoadMap | Service | H
 export declare const internalGroqTypeReferenceTo: unique symbol;
 // Source: ./src/lib/queries.ts
 // Variable: SERVICES_QUERY
-// Query: *[_type == "service"] | order(order asc) {    "slug": slug.current,    order,    name,    accent,    blurb,    headline,    lede,    "featureImage": featureImage{ "url": asset->url, alt },    overviewHeadline,    overviewBody,    includes[]{ title, body },    samplesHeadline,    samplesSub,    samples[]{ title, label, link, "image": image.asset->url },    steps[]{ title, body },    ctaHeadline  }
+// Query: *[_type == "service"] | order(order asc) {    "slug": slug.current,    order,    name,    accent,    blurb,    headline,    lede,    "featureImage": featureImage{ "url": asset->url, alt },    overviewHeadline,    overviewBody,    includes[]{ title, body },    samplesHeadline,    samplesSub,    samples[]{ title, label, link, "image": image.asset->url },    steps[]{ title, body },    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      perRow,      "gallery": gallery[]->{        _id,        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      links[]{ _key, url, caption },      items[]{ _key, title, body },      buttonLabel,      buttonHref    },    ctaHeadline  }
 export type SERVICES_QUERYResult = Array<{
   slug: string;
   order: number;
@@ -566,7 +653,7 @@ export type SERVICES_QUERYResult = Array<{
   includes: Array<{
     title: string;
     body: string;
-  }>;
+  }> | null;
   samplesHeadline: string;
   samplesSub: string;
   samples: Array<{
@@ -578,7 +665,180 @@ export type SERVICES_QUERYResult = Array<{
   steps: Array<{
     title: string;
     body: string;
-  }>;
+  }> | null;
+  sections: Array<{
+    _key: string;
+    _type: "columnsSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    media: null;
+    perRow: null;
+    gallery: null;
+    links: null;
+    items: Array<{
+      _key: string;
+      title: string;
+      body: string;
+    }>;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "ctaSection";
+    eyebrow: null;
+    headline: string;
+    body: null;
+    heading: null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    media: null;
+    perRow: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: string | null;
+    buttonHref: string | null;
+  } | {
+    _key: string;
+    _type: "embedSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    media: null;
+    perRow: 1 | 2 | 3 | null;
+    gallery: null;
+    links: Array<{
+      _key: string;
+      url: string;
+      caption: string | null;
+    }>;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "gallerySection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    media: null;
+    perRow: 2 | 3 | 4 | null;
+    gallery: Array<{
+      _id: string;
+      kind: "photo" | "video";
+      alt: string | null;
+      caption: string | null;
+      image: string | null;
+      video: string | null;
+      poster: string | null;
+    }>;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "imageSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: null;
+    image: {
+      url: string | null;
+      alt: null;
+    };
+    src: string | null;
+    alt: string;
+    caption: string | null;
+    width: "contained" | "full" | null;
+    media: null;
+    perRow: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "mediaSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: string | null;
+    width: "contained" | "full" | null;
+    media: {
+      kind: "photo" | "video";
+      alt: string | null;
+      caption: string | null;
+      image: string | null;
+      video: string | null;
+      poster: string | null;
+    };
+    perRow: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "textSection";
+    eyebrow: null;
+    headline: null;
+    body: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "blockquote" | "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    media: null;
+    perRow: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  }> | null;
   ctaHeadline: string;
 }>;
 // Variable: HOME_QUERY
@@ -900,7 +1160,7 @@ export type PAGE_QUERYResult = {
 import "@sanity/client";
 declare module "@sanity/client" {
   interface SanityQueries {
-    "\n  *[_type == \"service\"] | order(order asc) {\n    \"slug\": slug.current,\n    order,\n    name,\n    accent,\n    blurb,\n    headline,\n    lede,\n    \"featureImage\": featureImage{ \"url\": asset->url, alt },\n    overviewHeadline,\n    overviewBody,\n    includes[]{ title, body },\n    samplesHeadline,\n    samplesSub,\n    samples[]{ title, label, link, \"image\": image.asset->url },\n    steps[]{ title, body },\n    ctaHeadline\n  }\n": SERVICES_QUERYResult;
+    "\n  *[_type == \"service\"] | order(order asc) {\n    \"slug\": slug.current,\n    order,\n    name,\n    accent,\n    blurb,\n    headline,\n    lede,\n    \"featureImage\": featureImage{ \"url\": asset->url, alt },\n    overviewHeadline,\n    overviewBody,\n    includes[]{ title, body },\n    samplesHeadline,\n    samplesSub,\n    samples[]{ title, label, link, \"image\": image.asset->url },\n    steps[]{ title, body },\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      perRow,\n      \"gallery\": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    ctaHeadline\n  }\n": SERVICES_QUERYResult;
     "\n  *[_type == \"homePage\"][0]{\n    eyebrow,\n    headline,\n    intro,\n    topics[]{ _key, label, \"slug\": page->slug.current },\n    slides[]->{\n      _id,\n      kind,\n      alt,\n      \"image\": image.asset->url,\n      \"video\": videoFile.asset->url,\n      \"poster\": poster.asset->url\n    }\n  }\n": HOME_QUERYResult;
     "\n  *[_type == \"roadMap\"][0].stops[]{\n    _key,\n    x,\n    y,\n    labelSide,\n    \"label\": coalesce(label, service->name),\n    \"blurb\": coalesce(blurb, service->blurb),\n    \"accent\": coalesce(accent, service->accent),\n    \"href\": select(defined(service) => \"/services/\" + service->slug.current, href)\n  }\n": ROAD_MAP_QUERYResult;
     "\n  *[_type == \"aboutPage\"][0]{\n    headline,\n    \"heroImage\": heroImage{ \"url\": asset->url, alt },\n    founders[]{ _key, name, role, bio },\n    crewHeading,\n    crew[]{ _key, name, role, bio, \"photo\": photo.asset->url }\n  }\n": ABOUT_QUERYResult;

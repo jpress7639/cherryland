@@ -6,6 +6,7 @@ import { draftMode } from 'next/headers';
 import type { CSSProperties } from 'react';
 import { Rich } from '@/components/Rich';
 import { getService, getServices } from '@/lib/content';
+import { PageSections } from '@/components/PageSections';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -61,15 +62,17 @@ export default async function ServicePage({ params }: Props) {
             </h2>
             <p>{service.overviewBody}</p>
           </div>
-          <ul className="includes" data-count={service.includes.length}>
-            {service.includes.map((item, i) => (
-              <li key={item.title}>
-                <span className="includes__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </li>
-            ))}
-          </ul>
+          {service.includes.length > 0 && (
+            <ul className="includes" data-count={service.includes.length}>
+              {service.includes.map((item, i) => (
+                <li key={item.title}>
+                  <span className="includes__num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
 
@@ -101,20 +104,24 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="section process">
-        <div className="wrap">
-          <h2 className="eyebrow eyebrow--lg">How it runs</h2>
-          <ol className="steps">
-            {service.steps.map((step, i) => (
-              <li key={step.title}>
-                <span className="steps__num">{String(i + 1).padStart(2, '0')}</span>
-                <h3>{step.title}</h3>
-                <p>{step.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      {service.steps.length > 0 && (
+        <section className="section process">
+          <div className="wrap">
+            <h2 className="eyebrow eyebrow--lg">How it runs</h2>
+            <ol className="steps">
+              {service.steps.map((step, i) => (
+                <li key={step.title}>
+                  <span className="steps__num">{String(i + 1).padStart(2, '0')}</span>
+                  <h3>{step.title}</h3>
+                  <p>{step.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      <PageSections sections={service.sections ?? []} />
 
       <section className="section related">
         <div className="wrap">

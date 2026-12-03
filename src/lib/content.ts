@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import type { CASE_STUDY_QUERYResult } from '../../sanity.types';
+import type { CASE_STUDY_QUERYResult, PAGE_QUERYResult } from '../../sanity.types';
 import { fallbackAbout, fallbackHome, fallbackServices, fallbackStops } from './fallback';
 import {
   ABOUT_QUERY,
@@ -37,13 +37,107 @@ const orUndefined = <T>(value: T | null | undefined) => value ?? undefined;
 const withNumbers = (list: Omit<Service, 'number'>[]): Service[] =>
   list.map((s, i) => ({ ...s, number: pad(i + 1) }));
 
+// ---------- page blocks (shared by custom pages and services) ----------
+
+type SectionRow = NonNullable<NonNullable<PAGE_QUERYResult>['sections']>[number];
+
+function mapSections(rows: SectionRow[] | null | undefined): PageSection[] {
+  return (rows ?? []).flatMap((s): PageSection[] => {
+    switch (s._type) {
+      case 'heroSection':
+        return [
+          {
+            id: s._key,
+            type: 'hero',
+            eyebrow: orUndefined(s.eyebrow),
+            headline: s.headline,
+            body: orUndefined(s.body),
+            image: s.image?.url ? { url: s.image.url, alt: orUndefined(s.image.alt) } : undefined,
+          },
+        ];
+      case 'textSection':
+        return [{ id: s._key, type: 'text', heading: orUndefined(s.heading), body: s.body }];
+      case 'imageSection':
+        return s.src
+          ? [{ id: s._key, type: 'image', url: s.src, alt: s.alt, caption: orUndefined(s.caption), width: s.width ?? 'contained' }]
+          : [];
+      case 'mediaSection': {
+        const m = s.media;
+        const url = m?.kind === 'video' ? m.video : m?.image;
+        if (!m || !url) return [];
+        return [
+          {
+            id: s._key,
+            type: 'media',
+            kind: m.kind === 'video' ? 'video' : 'photo',
+            url,
+            poster: orUndefined(m.poster),
+            alt: m.alt ?? '',
+            caption: orUndefined(s.caption ?? m.caption),
+            width: s.width ?? 'contained',
+          },
+        ];
+      }
+      case 'gallerySection': {
+        const items = (s.gallery ?? []).flatMap((m) => {
+          if (!m) return []; // deleted or unpublished item
+          const url = m.kind === 'video' ? m.video : m.image;
+          if (!url) return [];
+          return [
+            {
+              id: m._id,
+              kind: (m.kind === 'video' ? 'video' : 'photo') as 'photo' | 'video',
+              url,
+              poster: orUndefined(m.poster),
+              alt: m.alt ?? '',
+              caption: orUndefined(m.caption),
+            },
+          ];
+        });
+        return items.length
+          ? [{ id: s._key, type: 'gallery', heading: orUndefined(s.heading), perRow: (s.perRow ?? 3) as 2 | 3 | 4, items }]
+          : [];
+      }
+      case 'embedSection': {
+        const items = (s.links ?? []).flatMap((l) =>
+          l.url ? [{ id: l._key, url: l.url, caption: orUndefined(l.caption) }] : [],
+        );
+        return items.length
+          ? [{ id: s._key, type: 'embed', heading: orUndefined(s.heading), perRow: (s.perRow ?? 3) as 1 | 2 | 3, items }]
+          : [];
+      }
+      case 'columnsSection':
+        return [
+          {
+            id: s._key,
+            type: 'columns',
+            heading: orUndefined(s.heading),
+            items: s.items.map((i) => ({ id: i._key, title: i.title, body: i.body })),
+          },
+        ];
+      case 'ctaSection':
+        return [
+          {
+            id: s._key,
+            type: 'cta',
+            headline: s.headline,
+            buttonLabel: s.buttonLabel ?? 'Start a project',
+            buttonHref: s.buttonHref ?? '/contact',
+          },
+        ];
+      default:
+        return [];
+    }
+  });
+}
+
 // ---------- services ----------
 
 export const getServices = cache(async (preview = false): Promise<Service[]> => {
   const client = getClient(preview);
   if (!client) return withNumbers(fallbackServices);
 
-  const rows = await client.fetch(SERVICES_QUERY, {}, fetchOptions(['service'], preview));
+  const rows = await client.fetch(SERVICES_QUERY, {}, fetchOptions(['service', 'mediaItem'], preview));
   return rows.map((row, i) => ({
     slug: row.slug,
     number: pad(i + 1),
@@ -57,11 +151,17 @@ export const getServices = cache(async (preview = false): Promise<Service[]> => 
       : undefined,
     overviewHeadline: row.overviewHeadline,
     overviewBody: row.overviewBody,
-    includes: row.includes,
+    includes: row.includes ?? [],
     samplesHeadline: row.samplesHeadline,
     samplesSub: row.samplesSub,
-    samples: row.samples.map((s) => ({ title: s.title, label: s.label, image: orUndefined(s.image), link: orUndefined(s.link) })),
-    steps: row.steps,
+    samples: row.samples.map((s) => ({
+      title: s.title,
+      label: s.label,
+      image: orUndefined(s.image),
+      link: orUndefined(s.link),
+    })),
+    steps: row.steps ?? [],
+    sections: mapSections(row.sections as SectionRow[] | null),
     ctaHeadline: row.ctaHeadline,
   }));
 });
@@ -100,18 +200,18 @@ export const getRoadMap = cache(async (preview = false): Promise<MapStop[]> => {
   return rows.flatMap((row, i): MapStop[] =>
     row.label && row.href && row.accent
       ? [
-        {
-          id: row._key,
-          label: row.label,
-          tag: `${pad(i + 1)} — ${row.label}`,
-          blurb: row.blurb ?? '',
-          href: row.href,
-          accent: row.accent,
-          x: row.x,
-          y: row.y,
-          labelSide: row.labelSide,
-        },
-      ]
+          {
+            id: row._key,
+            label: row.label,
+            tag: `${pad(i + 1)} — ${row.label}`,
+            blurb: row.blurb ?? '',
+            href: row.href,
+            accent: row.accent,
+            x: row.x,
+            y: row.y,
+            labelSide: row.labelSide,
+          },
+        ]
       : [],
   );
 });
@@ -223,98 +323,14 @@ export async function getPage(slug: string, preview = false): Promise<CustomPage
   const client = getClient(preview);
   if (!client) return null;
 
-  const row = await client.fetch(PAGE_QUERY, { slug }, fetchOptions(['page', `page:${slug}`], preview));
+  const row = await client.fetch(PAGE_QUERY, { slug }, fetchOptions(['page', `page:${slug}`, 'mediaItem'], preview));
   if (!row) return null;
-
-  const sections = (row.sections ?? []).flatMap((s): PageSection[] => {
-    switch (s._type) {
-      case 'heroSection':
-        return [
-          {
-            id: s._key,
-            type: 'hero',
-            eyebrow: orUndefined(s.eyebrow),
-            headline: s.headline,
-            body: orUndefined(s.body),
-            image: s.image?.url ? { url: s.image.url, alt: orUndefined(s.image.alt) } : undefined,
-          },
-        ];
-      case 'textSection':
-        return [{ id: s._key, type: 'text', heading: orUndefined(s.heading), body: s.body }];
-      case 'imageSection':
-        return s.src
-          ? [{ id: s._key, type: 'image', url: s.src, alt: s.alt, caption: orUndefined(s.caption), width: s.width ?? 'contained' }]
-          : [];
-      case 'mediaSection': {
-        const m = s.media;
-        const url = m?.kind === 'video' ? m.video : m?.image;
-        if (!m || !url) return [];
-        return [
-          {
-            id: s._key,
-            type: 'media',
-            kind: m.kind === 'video' ? 'video' : 'photo',
-            url,
-            poster: orUndefined(m.poster),
-            alt: m.alt ?? '',
-            caption: orUndefined(s.caption ?? m.caption),
-            width: s.width ?? 'contained',
-          },
-        ];
-      }
-      case 'gallerySection': {
-        const items = (s.gallery ?? []).flatMap((m) => {
-          if (!m) return []; // deleted or unpublished item
-          const url = m.kind === 'video' ? m.video : m.image;
-          if (!url) return [];
-          return [{
-            id: m._id,
-            kind: (m.kind === 'video' ? 'video' : 'photo') as 'photo' | 'video',
-            url,
-            poster: orUndefined(m.poster),
-            alt: m.alt ?? '',
-            caption: orUndefined(m.caption),
-          }];
-        });
-        return items.length
-          ? [{ id: s._key, type: 'gallery', heading: orUndefined(s.heading), perRow: (s.perRow ?? 3) as 2 | 3 | 4, items }]
-          : [];
-      }
-      case 'columnsSection':
-        return [
-          {
-            id: s._key,
-            type: 'columns',
-            heading: orUndefined(s.heading),
-            items: s.items.map((i) => ({ id: i._key, title: i.title, body: i.body })),
-          },
-        ];
-      case 'ctaSection':
-        return [
-          {
-            id: s._key,
-            type: 'cta',
-            headline: s.headline,
-            buttonLabel: s.buttonLabel ?? 'Start a project',
-            buttonHref: s.buttonHref ?? '/contact',
-          },
-        ];
-      default:
-        return [];
-      case 'embedSection': {
-        const items = (s.links ?? []).flatMap((l) => (l.url ? [{ id: l._key, url: l.url, caption: orUndefined(l.caption) }] : []));
-        return items.length
-          ? [{ id: s._key, type: 'embed', heading: orUndefined(s.heading), perRow: (s.perRow ?? 3) as 1 | 2 | 3, items }]
-          : [];
-      }
-    }
-  });
 
   return {
     title: row.title,
     slug: row.slug,
     description: orUndefined(row.seoDescription),
     hideFromSearch: row.hideFromSearch ?? false,
-    sections,
+    sections: mapSections(row.sections),
   };
 }

@@ -19,6 +19,41 @@ export const SERVICES_QUERY = defineQuery(`
     samplesSub,
     samples[]{ title, label, link, "image": image.asset->url },
     steps[]{ title, body },
+    sections[]{
+      _key,
+      _type,
+      eyebrow,
+      headline,
+      body,
+      heading,
+      "image": image{ "url": asset->url, alt },
+      "src": image.asset->url,
+      alt,
+      caption,
+      width,
+      "media": media->{
+        kind,
+        alt,
+        caption,
+        "image": image.asset->url,
+        "video": videoFile.asset->url,
+        "poster": poster.asset->url
+      },
+      perRow,
+      "gallery": gallery[]->{
+        _id,
+        kind,
+        alt,
+        caption,
+        "image": image.asset->url,
+        "video": videoFile.asset->url,
+        "poster": poster.asset->url
+      },
+      links[]{ _key, url, caption },
+      items[]{ _key, title, body },
+      buttonLabel,
+      buttonHref
+    },
     ctaHeadline
   }
 `);

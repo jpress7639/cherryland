@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { sectionMembers } from './page';
 
 const emphasisHelp = 'New line = line break. Wrap words in *asterisks* for the italic cherry accent.';
 
@@ -48,7 +49,7 @@ export const service = defineType({
       name: 'includes',
       title: 'What is included',
       type: 'array',
-      validation: (r) => r.required().min(1).max(6),
+      validation: (r) => r.max(6),
       of: [
         defineArrayMember({
           type: 'object',
@@ -95,7 +96,7 @@ export const service = defineType({
       name: 'steps',
       title: 'How it runs',
       type: 'array',
-      validation: (r) => r.required().min(2).max(6),
+      validation: (r) => r.max(6),
       of: [
         defineArrayMember({
           type: 'object',
@@ -106,6 +107,13 @@ export const service = defineType({
           preview: { select: { title: 'title', subtitle: 'body' } },
         }),
       ],
+    }),
+    defineField({
+      name: 'sections',
+      title: 'Extra content blocks',
+      type: 'array',
+      description: 'Optional. The same blocks as Pages. They appear after "How it runs" and before "Pairs well with".',
+      of: sectionMembers.filter((m) => (m as { name?: string }).name !== 'heroSection'),
     }),
     defineField({ name: 'ctaHeadline', title: 'Closing headline', type: 'text', rows: 2, description: emphasisHelp, validation: (r) => r.required() }),
   ],
