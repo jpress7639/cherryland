@@ -154,6 +154,45 @@ export const page = defineType({
         }),
         defineArrayMember({
           type: 'object',
+          name: 'embedSection',
+          title: 'Embeds: videos and social posts (grid)',
+          fields: [
+            defineField({ name: 'heading', type: 'string', description: headlineHelp }),
+            defineField({
+              name: 'links',
+              type: 'array',
+              description: 'Paste links to YouTube, Vimeo, Instagram or X posts. Drag to reorder.',
+              validation: (r) => r.required().min(1).max(12),
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  name: 'embedLink',
+                  fields: [
+                    defineField({ name: 'url', title: 'Link', type: 'url', validation: (r) => r.required().uri({ scheme: ['https'] }) }),
+                    defineField({ name: 'caption', type: 'string' }),
+                  ],
+                  preview: { select: { title: 'caption', subtitle: 'url' }, prepare: ({ title, subtitle }) => ({ title: title || subtitle, subtitle: 'Embed' }) },
+                }),
+              ],
+            }),
+            defineField({
+              name: 'perRow',
+              title: 'Items per row',
+              type: 'number',
+              initialValue: 3,
+              options: { list: [1, 2, 3], layout: 'radio', direction: 'horizontal' },
+            }),
+          ],
+          preview: {
+            select: { title: 'heading', links: 'links' },
+            prepare: ({ title, links }) => ({
+              title: String(title ?? 'Embeds').replace(/\*/g, ''),
+              subtitle: `Embeds, ${Array.isArray(links) ? links.length : 0} items`,
+            }),
+          },
+        }),
+        defineArrayMember({
+          type: 'object',
           name: 'columnsSection',
           title: 'Columns (2 to 4 items)',
           fields: [

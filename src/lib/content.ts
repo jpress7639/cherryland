@@ -301,6 +301,12 @@ export async function getPage(slug: string, preview = false): Promise<CustomPage
         ];
       default:
         return [];
+      case 'embedSection': {
+        const items = (s.links ?? []).flatMap((l) => (l.url ? [{ id: l._key, url: l.url, caption: orUndefined(l.caption) }] : []));
+        return items.length
+          ? [{ id: s._key, type: 'embed', heading: orUndefined(s.heading), perRow: (s.perRow ?? 3) as 1 | 2 | 3, items }]
+          : [];
+      }
     }
   });
 

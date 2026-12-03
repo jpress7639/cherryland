@@ -4,6 +4,7 @@ import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { PageSection } from '@/lib/types';
 import { Rich } from './Rich';
+import { Embed } from './Embed';
 
 const textComponents: PortableTextComponents = {
   block: {
@@ -153,6 +154,26 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                       {s.buttonLabel} →
                     </Link>
                   )}
+                </div>
+              </section>
+            );
+          case 'embed':
+            return (
+              <section key={s.id} className="section page-embed">
+                <div className="wrap">
+                  {s.heading && (
+                    <h2 className="display page-columns__heading">
+                      <Rich text={s.heading} />
+                    </h2>
+                  )}
+                  <ul className={`embed-grid embed-grid--${s.perRow}`}>
+                    {s.items.map((item) => (
+                      <li key={item.id}>
+                        <Embed url={item.url} />
+                        {item.caption && <p className="page-gallery__caption">{item.caption}</p>}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </section>
             );
