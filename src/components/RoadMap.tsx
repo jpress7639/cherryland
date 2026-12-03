@@ -7,8 +7,8 @@ import type { MapStop } from '@/lib/types';
 
 const VIEWBOX = { w: 1440, h: 420 };
 const PATH =
-  'M 140 150 C 256 150, 256 300, 372 300 C 488 300, 488 90, 604 90 C 720 90, 720 300, 836 300 C 952 300, 952 90, 1068 90 C 1184 90, 1184 150, 1300 150';
-
+  'M 120 150 C 240 150, 240 300, 360 300 C 480 300, 480 90, 600 90 C 720 90, 720 300, 840 300 C 960 300, 960 90, 1080 90 C 1200 90, 1200 150, 1320 150';
+  
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
 const ctaText = (stop: MapStop) => (stop.href === '/about' ? 'Meet the team' : `Explore ${stop.label}`);
