@@ -1,4 +1,7 @@
 import { NextResponse } from 'next/server';
+import { domainCanReceiveMail } from '@/lib/emailDomain';
+
+export const runtime = 'nodejs';
 
 type Payload = {
   name?: string;
@@ -115,6 +118,10 @@ export async function POST(req: Request) {
 
   if (!name) return NextResponse.json({ error: 'Add your name.' }, { status: 422 });
   if (!emailRe.test(email)) return NextResponse.json({ error: 'Enter a valid email address.' }, { status: 422 });
+  const domain = email.split('@')[1].toLowerCase();
+  if (!(await domainCanReceiveMail(domain))) {
+    return NextResponse.json({ error: "That email domain doesn't look right. Please check for typos." }, { status: 422 });
+  }
   if (!message) return NextResponse.json({ error: 'Tell us a little about the project.' }, { status: 422 });
 
   // Link-stuffed fields are almost always spam
