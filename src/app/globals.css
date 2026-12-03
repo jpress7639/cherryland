@@ -114,7 +114,7 @@ img { display: block; max-width: 100%; }
   font-family: var(--font-mono), monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #000;
 }
 .site-header__diamond { width: 7px; height: 14px; background: var(--cherry-bright); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
-.site-header__map { width: min(38vw, 560px); flex: none; }
+.site-header__map { width: min(54vw, 840px); flex: none; }
 
 /* hamburger (small screens) */
 .menu-toggle { display: none; width: 48px; height: 48px; margin: -6px -10px 0 0; place-items: center; border-radius: 50%; position: relative; z-index: 30; }
