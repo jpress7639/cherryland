@@ -234,7 +234,7 @@ img { display: block; max-width: 100%; }
 .hero--split .hero__title { font-size: clamp(40px, 5.6vw, 84px); max-width: 8em; }
 .hero__copy { display: flex; flex-direction: column; justify-content: center; }
 
-.hero-slider { position: relative; min-height: clamp(380px, 42vw, 640px); border-radius: 6px; overflow: hidden; background: #1c1412; isolation: isolate; }
+.hero-slider { position: relative; min-height: clamp(320px, 36vw, 540px); border-radius: 6px; overflow: hidden; background: #1c1412; isolation: isolate; }
 .hero-slider__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1400ms ease-in-out; }
 .hero-slider__slide[data-active='true'] { opacity: 1; z-index: 1; }
 .hero-slider__slide img, .hero-slider__slide video { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -389,7 +389,8 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
-/* service page details from Figma */
+/* service page details */
+
 .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; font-family: var(--font-mono), monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9a876; }
 .eyebrow::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--cherry-bright); }
 .eyebrow--lg { margin-bottom: 0; font-size: clamp(12px, 1.1vw, 16px); color: var(--head); }
@@ -403,6 +404,7 @@ img { display: block; max-width: 100%; }
 .steps li::before { background: var(--cherry-bright); }
 .steps h3 { color: #1c1412; }
 .related__list a { color: var(--head); }
+
 /* ---------- contact ---------- */
 .contact-hero { padding-block: 20px clamp(40px, 6vw, 70px); }
 .contact-hero__title { font-size: clamp(40px, 6vw, 76px); max-width: 14ch; }
@@ -579,11 +581,12 @@ img { display: block; max-width: 100%; }
 
 
 /* ---------- split hero (service + case study): text left, media right, 50/50 ---------- */
+
 .split-hero__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 72px); align-items: stretch; }
 .split-hero__copy { display: flex; flex-direction: column; justify-content: center; }
 .split-hero .service-hero__title,
 .split-hero .case-hero__title { font-size: clamp(36px, 5vw, 76px); max-width: none; }
-.split-hero__media { min-height: clamp(340px, 38vw, 600px); aspect-ratio: auto; margin-top: 0; }
+.split-hero__media { min-height: clamp(340px, 38vw, 540px); aspect-ratio: auto; margin-top: 0; }
 
 /* the case study facts sit in a 2 x 2 grid so they fit the narrower column */
 .split-hero .meta-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
