@@ -18,4 +18,4 @@ export const getClient = (preview = false) => (preview && draftClient ? draftCli
 
 /** Preview requests are never cached; published requests are cached until a webhook revalidates their tags. */
 export const fetchOptions = (tags: string[], preview = false) =>
-  preview && draftClient ? ({ cache: 'no-store' } as const) : ({ next: { tags } } as const);
+  preview && draftClient ? ({ cache: 'no-store' } as const) : ({ next: { tags, revalidate: 60 } } as const);
