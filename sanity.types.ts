@@ -65,6 +65,93 @@ export type CaseStudy = {
     _type: "block";
     _key: string;
   }>;
+  sections?: Array<{
+    heading?: string;
+    body: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "blockquote";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    _type: "textSection";
+    _key: string;
+  } | {
+    image: {
+      asset?: {
+        _ref: string;
+        _type: "reference";
+        _weak?: boolean;
+        [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+      };
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    };
+    alt: string;
+    caption?: string;
+    width?: "contained" | "full";
+    _type: "imageSection";
+    _key: string;
+  } | {
+    media: {
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    };
+    caption?: string;
+    width?: "contained" | "full";
+    _type: "mediaSection";
+    _key: string;
+  } | {
+    heading?: string;
+    gallery: Array<{
+      _ref: string;
+      _type: "reference";
+      _weak?: boolean;
+      _key: string;
+      [internalGroqTypeReferenceTo]?: "mediaItem";
+    }>;
+    perRow?: 2 | 3 | 4;
+    _type: "gallerySection";
+    _key: string;
+  } | {
+    heading?: string;
+    links: Array<{
+      url: string;
+      caption?: string;
+      _type: "embedLink";
+      _key: string;
+    }>;
+    perRow?: 1 | 2 | 3;
+    _type: "embedSection";
+    _key: string;
+  } | {
+    heading?: string;
+    items: Array<{
+      title: string;
+      body: string;
+      _type: "column";
+      _key: string;
+    }>;
+    _type: "columnsSection";
+    _key: string;
+  } | {
+    headline: string;
+    buttonLabel?: string;
+    buttonHref?: string;
+    _type: "ctaSection";
+    _key: string;
+  }>;
   gallery?: Array<{
     asset?: {
       _ref: string;
@@ -897,7 +984,7 @@ export type ABOUT_QUERYResult = {
   }> | null;
 } | null;
 // Variable: CASE_STUDY_QUERY
-// Query: *[_type == "caseStudy" && slug.current == $slug][0]{    title,    "slug": slug.current,    headline,    tagline,    client,    year,    location,    services,    "videoUrl": coalesce(videoFile.asset->url, videoUrl),    "poster": poster.asset->url,    duration,    seoDescription,    story,    gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },    credits[]{ group, label, value },    "next": nextProject->{ title, "slug": slug.current, tagline }  }
+// Query: *[_type == "caseStudy" && slug.current == $slug][0]{    title,    "slug": slug.current,    headline,    tagline,    client,    year,    location,    services,    "videoUrl": coalesce(videoFile.asset->url, videoUrl),    "poster": poster.asset->url,    duration,    seoDescription,    story,    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      perRow,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      "gallery": gallery[]->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      links[]{ _key, url, caption },      items[]{ _key, title, body },      buttonLabel,      buttonHref    },    gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },    credits[]{ group, label, value },    "next": nextProject->{ title, "slug": slug.current, tagline }  }
 export type CASE_STUDY_QUERYResult = {
   title: string;
   slug: string;
@@ -924,6 +1011,178 @@ export type CASE_STUDY_QUERYResult = {
     level?: number;
     _type: "block";
     _key: string;
+  }> | null;
+  sections: Array<{
+    _key: string;
+    _type: "columnsSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    perRow: null;
+    media: null;
+    gallery: null;
+    links: null;
+    items: Array<{
+      _key: string;
+      title: string;
+      body: string;
+    }>;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "ctaSection";
+    eyebrow: null;
+    headline: string;
+    body: null;
+    heading: null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    perRow: null;
+    media: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: string | null;
+    buttonHref: string | null;
+  } | {
+    _key: string;
+    _type: "embedSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    perRow: 1 | 2 | 3 | null;
+    media: null;
+    gallery: null;
+    links: Array<{
+      _key: string;
+      url: string;
+      caption: string | null;
+    }>;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "gallerySection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    perRow: 2 | 3 | 4 | null;
+    media: null;
+    gallery: Array<{
+      kind: "photo" | "video";
+      alt: string | null;
+      caption: string | null;
+      image: string | null;
+      video: string | null;
+      poster: string | null;
+    }>;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "imageSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: null;
+    image: {
+      url: string | null;
+      alt: null;
+    };
+    src: string | null;
+    alt: string;
+    caption: string | null;
+    width: "contained" | "full" | null;
+    perRow: null;
+    media: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "mediaSection";
+    eyebrow: null;
+    headline: null;
+    body: null;
+    heading: null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: string | null;
+    width: "contained" | "full" | null;
+    perRow: null;
+    media: {
+      kind: "photo" | "video";
+      alt: string | null;
+      caption: string | null;
+      image: string | null;
+      video: string | null;
+      poster: string | null;
+    };
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
+  } | {
+    _key: string;
+    _type: "textSection";
+    eyebrow: null;
+    headline: null;
+    body: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "blockquote" | "normal";
+      listItem?: never;
+      markDefs?: null;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
+    heading: string | null;
+    image: null;
+    src: null;
+    alt: null;
+    caption: null;
+    width: null;
+    perRow: null;
+    media: null;
+    gallery: null;
+    links: null;
+    items: null;
+    buttonLabel: null;
+    buttonHref: null;
   }> | null;
   gallery: Array<{
     url: string | null;
@@ -1164,7 +1423,7 @@ declare module "@sanity/client" {
     "\n  *[_type == \"homePage\"][0]{\n    eyebrow,\n    headline,\n    intro,\n    topics[]{ _key, label, \"slug\": page->slug.current },\n    slides[]->{\n      _id,\n      kind,\n      alt,\n      \"image\": image.asset->url,\n      \"video\": videoFile.asset->url,\n      \"poster\": poster.asset->url\n    }\n  }\n": HOME_QUERYResult;
     "\n  *[_type == \"roadMap\"][0].stops[]{\n    _key,\n    x,\n    y,\n    labelSide,\n    \"label\": coalesce(label, service->name),\n    \"blurb\": coalesce(blurb, service->blurb),\n    \"accent\": coalesce(accent, service->accent),\n    \"href\": select(defined(service) => \"/services/\" + service->slug.current, href)\n  }\n": ROAD_MAP_QUERYResult;
     "\n  *[_type == \"aboutPage\"][0]{\n    headline,\n    \"heroImage\": heroImage{ \"url\": asset->url, alt },\n    founders[]{ _key, name, role, bio },\n    crewHeading,\n    crew[]{ _key, name, role, bio, \"photo\": photo.asset->url }\n  }\n": ABOUT_QUERYResult;
-    "\n  *[_type == \"caseStudy\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    headline,\n    tagline,\n    client,\n    year,\n    location,\n    services,\n    \"videoUrl\": coalesce(videoFile.asset->url, videoUrl),\n    \"poster\": poster.asset->url,\n    duration,\n    seoDescription,\n    story,\n    gallery[]{ \"url\": asset->url, alt, caption, \"size\": coalesce(size, \"half\") },\n    credits[]{ group, label, value },\n    \"next\": nextProject->{ title, \"slug\": slug.current, tagline }\n  }\n": CASE_STUDY_QUERYResult;
+    "\n  *[_type == \"caseStudy\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    headline,\n    tagline,\n    client,\n    year,\n    location,\n    services,\n    \"videoUrl\": coalesce(videoFile.asset->url, videoUrl),\n    \"poster\": poster.asset->url,\n    duration,\n    seoDescription,\n    story,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      perRow,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      \"gallery\": gallery[]->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    gallery[]{ \"url\": asset->url, alt, caption, \"size\": coalesce(size, \"half\") },\n    credits[]{ group, label, value },\n    \"next\": nextProject->{ title, \"slug\": slug.current, tagline }\n  }\n": CASE_STUDY_QUERYResult;
     "\n  *[_type == \"caseStudy\"] | order(coalesce(featured, false) desc, year desc) {\n    title,\n    \"slug\": slug.current,\n    tagline,\n    client,\n    year,\n    \"poster\": poster.asset->url\n  }\n": CASE_STUDIES_QUERYResult;
     "\n  *[_type == \"page\" && slug.current == $slug][0]{\n    title,\n    \"slug\": slug.current,\n    seoDescription,\n    hideFromSearch,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      \"image\": image{ \"url\": asset->url, alt },\n      \"src\": image.asset->url,\n      alt,\n      caption,\n      width,\n      \"media\": media->{\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      perRow,\n      \"gallery\": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        \"image\": image.asset->url,\n        \"video\": videoFile.asset->url,\n        \"poster\": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    }\n  }\n": PAGE_QUERYResult;
   }

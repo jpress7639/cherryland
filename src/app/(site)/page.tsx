@@ -82,7 +82,7 @@ export default async function HomePage() {
 
       <section className="statement">
         <p className="statement__text">
-          <Rich text="At Cherryland *we focus on making stories.* We build the world around the sound – sleek where it needs to move fast, artful where it needs to linger." />
+          <Rich text="At Cherryland *we focus on telling stories,* not just making more content. We care about long-term, meaningful growth where your mission statement and core values are the focus, instead of just throwing a bunch of content at the wall & seeing what sticks." />
         </p>
       </section>
 

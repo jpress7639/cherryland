@@ -4,6 +4,7 @@ import { PortableText, type PortableTextComponents } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { CaseStudy } from '@/lib/types';
 import { Rich } from './Rich';
+import { PageSections } from './PageSections';
 
 const storyComponents: PortableTextComponents = {
   block: {
@@ -89,6 +90,10 @@ export function CaseStudyView({
             </div>
           </div>
         </section>
+      )}
+
+      {study.sections && study.sections.length > 0 && (
+        <PageSections sections={study.sections} />
       )}
 
       {study.gallery && study.gallery.length > 0 && (

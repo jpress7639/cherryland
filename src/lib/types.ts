@@ -60,6 +60,7 @@ export type CaseStudy = {
   poster?: string;
   duration?: string;
   story?: NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']>;
+  sections?: PageSection[];
   gallery?: GalleryImage[];
   credits?: { group: 'team' | 'details'; label: string; value: string }[];
   next?: { title: string; slug: string; tagline?: string } | null;

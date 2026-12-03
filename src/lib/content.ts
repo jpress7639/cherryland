@@ -287,6 +287,7 @@ const toCaseStudy = (row: CaseStudyRow): CaseStudy => ({
   poster: orUndefined(row.poster),
   duration: orUndefined(row.duration),
   story: orUndefined(row.story),
+  sections: mapSections(row.sections as SectionRow[] | null),
   gallery: row.gallery?.flatMap((g) =>
     g.url ? [{ url: g.url, alt: g.alt, caption: orUndefined(g.caption), size: g.size }] : [],
   ),
@@ -298,7 +299,7 @@ export async function getCaseStudy(slug: string, preview = false): Promise<CaseS
   const client = getClient(preview);
   if (!client) return slug === sampleCaseStudy.slug ? sampleCaseStudy : null;
 
-  const row = await client.fetch(CASE_STUDY_QUERY, { slug }, fetchOptions(['caseStudy', `caseStudy:${slug}`], preview));
+  const row = await client.fetch(CASE_STUDY_QUERY, { slug }, fetchOptions(['caseStudy', `caseStudy:${slug}`, 'mediaItem'], preview));
   return row ? toCaseStudy(row) : null;
 }
 

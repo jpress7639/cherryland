@@ -113,6 +113,40 @@ export const CASE_STUDY_QUERY = defineQuery(`
     duration,
     seoDescription,
     story,
+    sections[]{
+      _key,
+      _type,
+      eyebrow,
+      headline,
+      body,
+      heading,
+      "image": image{ "url": asset->url, alt },
+      "src": image.asset->url,
+      alt,
+      caption,
+      width,
+      perRow,
+      "media": media->{
+        kind,
+        alt,
+        caption,
+        "image": image.asset->url,
+        "video": videoFile.asset->url,
+        "poster": poster.asset->url
+      },
+      "gallery": gallery[]->{
+        kind,
+        alt,
+        caption,
+        "image": image.asset->url,
+        "video": videoFile.asset->url,
+        "poster": poster.asset->url
+      },
+      links[]{ _key, url, caption },
+      items[]{ _key, title, body },
+      buttonLabel,
+      buttonHref
+    },
     gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },
     credits[]{ group, label, value },
     "next": nextProject->{ title, "slug": slug.current, tagline }

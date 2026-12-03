@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { sectionMembers } from './page';
 
 const serviceOptions = [
   { title: 'Partnerships', value: 'partnerships' },
@@ -66,6 +67,13 @@ export const caseStudy = defineType({
           marks: { decorators: [{ title: 'Italic', value: 'em' }], annotations: [] },
         }),
       ],
+    }),
+    defineField({
+      name: 'sections',
+      title: 'Extra content blocks',
+      type: 'array',
+      description: 'Optional. Add text, images, media, galleries, embeds, columns or a call to action below the gallery.',
+      of: sectionMembers.filter((m) => (m as { name?: string }).name !== 'heroSection'),
     }),
     defineField({
       name: 'gallery',
