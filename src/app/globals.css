@@ -82,6 +82,7 @@ img {
 .display {
   font-family: var(--font-display), serif;
   font-weight: 500;
+  font-variation-settings: 'WONK' 0, 'SOFT' 0; 
   letter-spacing: -0.01em;
   line-height: 1.05;
 }

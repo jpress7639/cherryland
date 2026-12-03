@@ -4,9 +4,11 @@ import { Fraunces, Inter, IBM_Plex_Mono } from 'next/font/google';
 const fraunces = Fraunces({
   subsets: ['latin'],
   style: ['normal', 'italic'],
+  axes: ['opsz', 'WONK', 'SOFT'],
   variable: '--font-display',
   display: 'swap',
 });
+
 const inter = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const plexMono = IBM_Plex_Mono({
   subsets: ['latin'],
