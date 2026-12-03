@@ -82,7 +82,6 @@ img {
 .display {
   font-family: var(--font-display), serif;
   font-weight: 500;
-  font-variation-settings: 'WONK' 0, 'SOFT' 0; 
   letter-spacing: -0.01em;
   line-height: 1.05;
 }
@@ -2182,12 +2181,12 @@ img {
 
 .page-hero__photo {
   position: relative;
-  min-height: clamp(340px, 38vw, 600px);
+  min-height: clamp(300px, 32vw, 520px);
   border-radius: 6px;
   overflow: hidden;
   background: #1c1412;
   isolation: isolate;
-  margin-top: clamp(64px, 8vw, 128px);
+  margin-top: clamp(16px, 2vw, 28px); /* same as .page-hero__body so the tops line up */
 }
 
 .page-hero__photo img {
@@ -2203,10 +2202,34 @@ img {
   pointer-events: none;
 }
 
-.page-hero .hero__copy { 
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
+/* Headline spans the top; paragraph (left) and photo (right) start on the same line below it. */
+.page-hero .hero__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 5vw, 88px);
+  row-gap: 0;
+  align-items: start;
+}
+
+.page-hero .hero__copy {
+  display: contents;
+}
+
+.page-hero .eyebrow,
+.page-hero .about-hero__title {
+  grid-column: 1 / -1;
+}
+
+.page-hero .about-hero__title {
+  max-width: 16em;
+}
+
+.page-hero__body {
+  grid-column: 1;
+  max-width: 52ch;
+}
+
+.page-hero__photo {
+  grid-column: 2;
 }
 
 /* ---------- Studio columns block: boxed grid (matches service "includes") ---------- */

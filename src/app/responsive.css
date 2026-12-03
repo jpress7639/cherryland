@@ -279,10 +279,19 @@
 }
 
 @media (max-width: 900px) {
+  .page-hero .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-hero__body,
+  .page-hero__photo {
+    grid-column: 1;
+  }
+
   .page-hero__photo {
     min-height: 0;
     aspect-ratio: 4 / 3;
-    margin-top: 0;
+    margin-top: clamp(20px, 4vw, 32px);
   }
 }
 
