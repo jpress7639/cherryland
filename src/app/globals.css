@@ -405,6 +405,23 @@ img { display: block; max-width: 100%; }
 .steps h3 { color: #1c1412; }
 .related__list a { color: var(--head); }
 
+/* section headings ("What we do in Music", "Past Clients include:") */
+.page-text__heading,
+.page-columns__heading {
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.2;
+  margin: 0 0 clamp(20px, 2.4vw, 32px);
+}
+
+/* breathing room around text blocks and between paragraphs */
+.page-text { padding-block: clamp(32px, 4vw, 56px); }
+.page-text__body p { margin-bottom: 1.1em; }
+.page-text__body p:last-child { margin-bottom: 0; }
+
+/* the big hero headline ("Our Work in Music") */
+.page-hero .about-hero__title { font-size: clamp(36px, 5.2vw, 76px); }
+.page-hero__body { margin-bottom: clamp(8px, 1.5vw, 20px); }
+
 /* ---------- contact ---------- */
 .contact-hero { padding-block: 20px clamp(40px, 6vw, 70px); }
 .contact-hero__title { font-size: clamp(40px, 6vw, 76px); max-width: 14ch; }
