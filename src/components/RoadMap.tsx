@@ -7,13 +7,11 @@ import type { MapStop } from '@/lib/types';
 
 const VIEWBOX = { w: 1440, h: 420 };
 const PATH =
-  'M 140 150 C 260 150, 320 300, 440 300 C 560 300, 600 90, 720 90 C 840 90, 880 300, 1000 300 C 1120 300, 1180 150, 1300 150';
+  'M 140 150 C 256 150, 256 300, 372 300 C 488 300, 488 90, 604 90 C 720 90, 720 300, 836 300 C 952 300, 952 90, 1068 90 C 1184 90, 1184 150, 1300 150';
 
 const pct = (value: number, total: number) => `${(value / total) * 100}%`;
 
-const ctaText = (stop: MapStop) =>
-  stop.href === '/about' ? 'Meet the team' : `View our ${stop.label.toLowerCase()} services`;
-
+const ctaText = (stop: MapStop) => (stop.href === '/about' ? 'Meet the team' : `Explore ${stop.label}`);
 /**
  * The header road map: a compact trail of stops. Each stop is a link. Hovering or focusing one opens a
  * preview card below the map; clicking goes straight to the page. Only rendered on wide screens; small screens use the hamburger menu.

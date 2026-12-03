@@ -1,10 +1,11 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 const serviceOptions = [
-  { title: 'Brand', value: 'brand' },
+  { title: 'Partnerships', value: 'partnerships' },
+  { title: 'Social Media', value: 'social media' },
   { title: 'Content', value: 'content' },
-  { title: 'Campaign', value: 'campaign' },
-  { title: 'Strategy', value: 'strategy' },
+  { title: 'Events', value: 'events' },
+  { title: 'Creative Direction', value: 'creative direction' },
 ];
 
 export const caseStudy = defineType({
