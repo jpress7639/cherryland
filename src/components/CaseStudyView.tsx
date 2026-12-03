@@ -32,50 +32,50 @@ export function CaseStudyView({
 
   return (
     <>
-      <section className="case-hero">
-        <div className="wrap">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/work">Work</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">{study.title}</span>
-          </nav>
-          <h1 className="display case-hero__title">
-            <Rich text={study.headline ?? study.title} />
-          </h1>
-          {study.tagline && <p className="lede">{study.tagline}</p>}
+      <section className="case-hero split-hero">
+        <div className="wrap split-hero__grid">
+          <div className="split-hero__copy">
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/work">Work</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{study.title}</span>
+            </nav>
+            <h1 className="display case-hero__title">
+              <Rich text={study.headline ?? study.title} />
+            </h1>
+            {study.tagline && <p className="lede">{study.tagline}</p>}
 
-          {meta.length > 0 && (
-            <dl className="meta-row">
-              {meta.map((m) => (
-                <div key={m.label}>
-                  <dt className="label">{m.label}</dt>
-                  <dd>{m.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
+            {meta.length > 0 && (
+              <dl className="meta-row">
+                {meta.map((m) => (
+                  <div key={m.label}>
+                    <dt className="label">{m.label}</dt>
+                    <dd>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+
+          <div className="video-header split-hero__media">
+            {study.videoUrl ? (
+              <video
+                controls
+                playsInline
+                preload="metadata"
+                poster={study.poster}
+                src={study.videoUrl}
+                aria-label={`${study.title} film`}
+              />
+            ) : (
+              <div className="video-header__empty">
+                <span>Upload a film in Sanity to show the video here.</span>
+              </div>
+            )}
+            {study.duration && <span className="video-header__duration">{study.duration}</span>}
+          </div>
         </div>
       </section>
-
-      <div className="wrap">
-        <div className="video-header">
-          {study.videoUrl ? (
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              poster={study.poster}
-              src={study.videoUrl}
-              aria-label={`${study.title} film`}
-            />
-          ) : (
-            <div className="video-header__empty">
-              <span>Add a film URL in Sanity to show the video here.</span>
-            </div>
-          )}
-          {study.duration && <span className="video-header__duration">{study.duration}</span>}
-        </div>
-      </div>
 
       {study.story && study.story.length > 0 && (
         <section className="section storyline">

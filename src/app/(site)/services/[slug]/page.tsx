@@ -30,28 +30,27 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <div style={{ '--accent': service.accent } as CSSProperties}>
-      <section className="service-hero">
-        <div className="wrap">
-          <h1 className="display service-hero__title">
-            <Rich text={service.headline} />
-          </h1>
-          {service.lede && <p className="lede">{service.lede}</p>}
+      <section className="service-hero split-hero">
+        <div className="wrap split-hero__grid">
+          <div className="split-hero__copy">
+            <h1 className="display service-hero__title">
+              <Rich text={service.headline} />
+            </h1>
+            {service.lede && <p className="lede">{service.lede}</p>}
+          </div>
+          <div className="feature-image split-hero__media">
+            {service.featureImage && (
+              <Image
+                src={service.featureImage.url}
+                alt={service.featureImage.alt ?? ''}
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 50vw"
+              />
+            )}
+          </div>
         </div>
       </section>
-
-      <div className="feature-wrap">
-        <div className="feature-image">
-          {service.featureImage && (
-            <Image
-              src={service.featureImage.url}
-              alt={service.featureImage.alt ?? ''}
-              fill
-              priority
-              sizes="(max-width: 1440px) 100vw, 1440px"
-            />
-          )}
-        </div>
-      </div>
 
       <section className="section overview">
         <div className="wrap overview__inner">
