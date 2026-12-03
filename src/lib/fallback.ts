@@ -157,7 +157,7 @@ export const fallbackStops: {
 ];
 
 /** Names in the clients strip on the home page (from the client's homepage copy). */
-export const fallbackArtists = ['Eva Rose', 'Brassroots District', 'Gold Room White Claw Photo', 'Tiffany Haddish'];
+export const fallbackArtists = ['Eva Rose', 'Brassroots District', 'Goldroom x White Claw', 'Tiffany Haddish x Super King Markets'];
 
 /** Home page "Recent work" tiles. Real case studies fill these first; placeholders cover the rest. */
 export const recentWorkSlots: { title: string; label: string; size: 'wide' | 'narrow'; image?: string }[] = [
