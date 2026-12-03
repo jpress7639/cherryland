@@ -60,7 +60,7 @@ export const getServices = cache(async (preview = false): Promise<Service[]> => 
     includes: row.includes,
     samplesHeadline: row.samplesHeadline,
     samplesSub: row.samplesSub,
-    samples: row.samples.map((s) => ({ title: s.title, label: s.label, image: orUndefined(s.image) })),
+    samples: row.samples.map((s) => ({ title: s.title, label: s.label, image: orUndefined(s.image), link: orUndefined(s.link) })),
     steps: row.steps,
     ctaHeadline: row.ctaHeadline,
   }));

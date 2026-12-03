@@ -81,7 +81,7 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <ul className="sample-grid">
             {service.samples.map((s) => (
-              <li key={s.title} className="sample-tile">
+              <li key={s.title} className="sample-tile" data-linked={s.link ? '' : undefined}>
                 <div className="sample-tile__art">
                   {s.image && <Image src={s.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />}
                 </div>
@@ -89,6 +89,12 @@ export default async function ServicePage({ params }: Props) {
                   <h3>{s.title}</h3>
                   <span>{s.label}</span>
                 </div>
+                {s.link &&
+                  (s.link.startsWith('/') ? (
+                    <Link href={s.link} className="sample-tile__link" aria-label={`${s.title}, ${s.label}`} />
+                  ) : (
+                    <a href={s.link} className="sample-tile__link" target="_blank" rel="noopener noreferrer" aria-label={`${s.title}, ${s.label} (opens in a new tab)`} />
+                  ))}
               </li>
             ))}
           </ul>

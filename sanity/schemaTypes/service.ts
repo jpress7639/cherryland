@@ -74,6 +74,18 @@ export const service = defineType({
             defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'label', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'image', type: 'image', options: { hotspot: true } }),
+            defineField({                                                                 // new
+              name: 'link',
+              title: 'Link (optional)',
+              type: 'string',
+              description: 'Makes the whole tile clickable. A page on this site like /work/eva-rose, or a full https:// link. Leave empty for no link.',
+              validation: (r) =>
+                r.custom((value) =>
+                  !value || /^\/[^\s]*$/.test(value) || /^https:\/\/\S+$/.test(value)
+                    ? true
+                    : 'Start with / for a page on this site, or https:// for an outside link.',
+                ),
+            }),
           ],
           preview: { select: { title: 'title', subtitle: 'label', media: 'image' } },
         }),
