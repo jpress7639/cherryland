@@ -2137,7 +2137,7 @@ img {
 
 /* ---------- Studio text blocks: narrower column, more air ---------- */
 .page-text {
-  padding-block: clamp(48px, 7vw, 112px);
+  padding-block: clamp(12px, 2vw, 32px);
 }
 
 .page-text .page-text__inner {
@@ -2186,7 +2186,7 @@ img {
   overflow: hidden;
   background: #1c1412;
   isolation: isolate;
-  margin-top: clamp(20px, 3vw, 48px);
+  margin-top: clamp(64px, 8vw, 128px);
 }
 
 .page-hero__photo img {
