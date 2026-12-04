@@ -3,6 +3,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { getRoadMap } from '@/lib/content';
 import '../globals.css';
+import '../responsive.css'
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const { isEnabled } = await draftMode();
