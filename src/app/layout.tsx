@@ -21,18 +21,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://cherryland.vercel.app'),
   title: { default: 'Cherryland', template: '%s — Cherryland' },
   description:
-    'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+    "We tell stories we're passionate about for those who are ready to challenge convention. No matter how you roll the dice, your next move should be intentional and strategic.",
   openGraph: {
     type: 'website',
     siteName: 'Cherryland',
     title: 'Cherryland',
     description:
-      'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+      "We tell stories we're passionate about for those who are ready to challenge convention. No matter how you roll the dice, your next move should be intentional and strategic.",
     images: [{ url: '/brand/CL_vertical_black.png', width: 1200, height: 630, alt: 'Cherryland' }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/brand/og-logo.png'],
+    images: ['/brand/CL_vertical_black.png'],
   },
 };
 
