@@ -1812,7 +1812,7 @@ img {
 }
 
 .founder__name {
-  font-size: clamp(36px, 5vw, 72px);
+  font-size: clamp(36px, 5vw, 50px);
   font-weight: 400;
   color: #000;
   letter-spacing: -0.01em;
