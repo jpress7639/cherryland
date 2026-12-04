@@ -18,10 +18,22 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://cherryland.vercel.app'),
   title: { default: 'Cherryland', template: '%s — Cherryland' },
   description:
     'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
-    robots: { index: false, follow: false } // remove at launch
+  openGraph: {
+    type: 'website',
+    siteName: 'Cherryland',
+    title: 'Cherryland',
+    description:
+      'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+    images: [{ url: '/brand/CL_vertical_black.png', width: 1200, height: 630, alt: 'Cherryland' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/brand/og-logo.png'],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
