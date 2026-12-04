@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { domainCanReceiveMail } from '@/lib/emailDomain';
+import { inquiryHtml, inquiryText, inquirySubject, type Inquiry } from '@/lib/emailTemplate';
 
 export const runtime = 'nodejs';
 
@@ -17,7 +18,6 @@ type Payload = {
 };
 
 const clean = (v: unknown, max = 4000) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
-const oneLine = (v: string) => v.replace(/[\r\n]+/g, ' ');
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const urlRe = /https?:\/\//gi;
 
@@ -130,13 +130,8 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'Please include fewer links in your message.' }, { status: 422 });
   }
 
-  const lines = [`Name: ${name}`, `Email: ${email}`];
-  if (location) lines.push(`Location: ${location}`);
-  if (project) lines.push(`Artist / project: ${project}`);
-  if (service) lines.push(`Service: ${service}`);
-  if (budget) lines.push(`Budget: ${budget}`);
-  lines.push('', message);
-  const text = lines.join('\n');
+  const inquiry: Inquiry = { name, email, message, location, project, service, budget };
+  const text = inquiryText(inquiry);
 
   const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
 
@@ -155,8 +150,9 @@ export async function POST(req: Request) {
       from: CONTACT_FROM_EMAIL,
       to: CONTACT_TO_EMAIL,
       reply_to: email,
-      subject: oneLine(`New inquiry: ${project || name}${service ? ` (${service})` : ''}`),
+      subject: inquirySubject(inquiry),
       text,
+      html: inquiryHtml(inquiry),
     }),
   });
 
