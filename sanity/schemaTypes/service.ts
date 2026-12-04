@@ -43,8 +43,17 @@ export const service = defineType({
       options: { hotspot: true },
       fields: [defineField({ name: 'alt', type: 'string' })],
     }),
-    defineField({ name: 'overviewHeadline', type: 'string', description: 'Wrap words in *asterisks* for the italic accent.', validation: (r) => r.required() }),
-    defineField({ name: 'overviewBody', type: 'text', rows: 4, validation: (r) => r.required() }),
+    defineField({
+      name: 'overviewHeadline',
+      type: 'string',
+      description: 'Optional. Heading for the section under the hero image. Wrap words in *asterisks* for the italic accent. Leave empty to hide the overview.',
+    }),
+    defineField({
+      name: 'overviewBody',
+      type: 'text',
+      rows: 4,
+      description: 'Optional. The paragraph under the overview heading.',
+    }),
     defineField({
       name: 'includes',
       title: 'What is included',

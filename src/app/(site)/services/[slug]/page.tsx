@@ -29,6 +29,9 @@ export default async function ServicePage({ params }: Props) {
 
   const related = services.filter((s) => s.slug !== service.slug);
 
+  const hasOverview = Boolean(service.overviewHeadline || service.overviewBody);
+  const hasIncludes = service.includes.length > 0;
+
   return (
     <div style={{ '--accent': service.accent } as CSSProperties}>
       <section className="service-hero split-hero">
@@ -52,30 +55,34 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </div>
       </section>
-
-      <section className="section overview">
-        <div className="wrap overview__inner">
-          <div className="overview__intro">
-            <p className="eyebrow">Overview</p>
-            <h2 className="display">
-              <Rich text={service.overviewHeadline} />
-            </h2>
-            <p>{service.overviewBody}</p>
+      {(hasOverview || hasIncludes) && (
+        <section className="section overview">
+          <div className="wrap overview__inner">
+            {hasOverview && (
+              <div className="overview__intro">
+                <p className="eyebrow">Overview</p>
+                {service.overviewHeadline && (
+                  <h2 className="display">
+                    <Rich text={service.overviewHeadline} />
+                  </h2>
+                )}
+                {service.overviewBody && <p>{service.overviewBody}</p>}
+              </div>
+            )}
+            {hasIncludes && (
+              <ul className="includes" data-count={service.includes.length}>
+                {service.includes.map((item, i) => (
+                  <li key={item.title}>
+                    <span className="includes__num">{String(i + 1).padStart(2, '0')}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.body}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
-          {service.includes.length > 0 && (
-            <ul className="includes" data-count={service.includes.length}>
-              {service.includes.map((item, i) => (
-                <li key={item.title}>
-                  <span className="includes__num">{String(i + 1).padStart(2, '0')}</span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
-
+        </section>
+      )}
       <section className="section samples">
         <div className="wrap">
           <div className="section-head">

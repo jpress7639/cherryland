@@ -13,8 +13,8 @@ export type Service = {
   headline: string;
   lede: string;
   featureImage?: { url: string; alt?: string };
-  overviewHeadline: string;
-  overviewBody: string;
+  overviewHeadline?: string;
+  overviewBody?: string;
   includes: { title: string; body: string }[];
   samplesHeadline: string;
   samplesSub: string;

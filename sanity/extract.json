@@ -619,14 +619,14 @@
         "value": {
           "type": "string"
         },
-        "optional": false
+        "optional": true
       },
       "overviewBody": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": false
+        "optional": true
       },
       "includes": {
         "type": "objectAttribute",

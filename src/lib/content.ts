@@ -149,8 +149,8 @@ export const getServices = cache(async (preview = false): Promise<Service[]> => 
     featureImage: row.featureImage?.url
       ? { url: row.featureImage.url, alt: orUndefined(row.featureImage.alt) }
       : undefined,
-    overviewHeadline: row.overviewHeadline,
-    overviewBody: row.overviewBody,
+    overviewHeadline: orUndefined(row.overviewHeadline),
+    overviewBody: orUndefined(row.overviewBody),
     includes: row.includes ?? [],
     samplesHeadline: row.samplesHeadline,
     samplesSub: row.samplesSub,

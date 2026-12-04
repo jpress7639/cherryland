@@ -113,8 +113,8 @@ export type Service = {
     alt?: string;
     _type: "image";
   };
-  overviewHeadline: string;
-  overviewBody: string;
+  overviewHeadline?: string;
+  overviewBody?: string;
   includes?: Array<{
     title: string;
     body: string;
@@ -746,8 +746,8 @@ export type SERVICES_QUERYResult = Array<{
     url: string | null;
     alt: string | null;
   } | null;
-  overviewHeadline: string;
-  overviewBody: string;
+  overviewHeadline: string | null;
+  overviewBody: string | null;
   includes: Array<{
     title: string;
     body: string;
