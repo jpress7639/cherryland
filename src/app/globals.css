@@ -757,7 +757,7 @@ img {
 .artists__list li {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 10px;
 }
 
 .artists__list a { color: inherit; text-decoration: none; }
