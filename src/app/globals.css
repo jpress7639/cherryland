@@ -759,6 +759,7 @@ img {
   display: flex;
   align-items: center;
   gap: 10px;
+  white-space: nowrap;
 }
 
 .artists__list a { color: inherit; text-decoration: none; }
@@ -2621,8 +2622,16 @@ img {
   }
 }
 
-/* Selected Projects: one column on phones */
-@media (max-width: 700px) {
+
+/* wide screens: a single row, no wrapping */
+@media (min-width: 1051px) {
+  .artists__list {
+    flex-wrap: nowrap;
+    column-gap: clamp(14px, 1.6vw, 24px);
+  }
+}
+/* tablets and phones: one column, left-aligned so the cherries line up */
+@media (max-width: 1050px) {
   .artists__list {
     flex-direction: column;
     align-items: flex-start;
