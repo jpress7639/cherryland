@@ -95,6 +95,11 @@ export default async function ServicePage({ params }: Props) {
                 <div className="sample-tile__art">
                   {s.image && <Image src={s.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />}
                 </div>
+                {s.hoverText && (
+                  <div className="sample-tile__hover">
+                    <p>{s.hoverText}</p>
+                  </div>
+                )}
                 <div className="sample-tile__caption">
                   <h3>{s.title}</h3>
                   <span>{s.label}</span>

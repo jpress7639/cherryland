@@ -20,8 +20,7 @@ export type Service = {
   includes: { title: string; body: string }[];
   samplesHeadline: string;
   samplesSub: string;
-  samples: { title: string; label: string; image?: string; link?: string }[];
-  steps: { title: string; body: string }[];
+  samples: { title: string; label: string; link?: string; hoverText?: string; image?: string }[]; steps: { title: string; body: string }[];
   ctaHeadline: string;
   sections?: PageSection[];
 };
@@ -79,17 +78,19 @@ export type AboutPage = {
   crew: { id: string; name: string; role?: string; bio?: string; photo?: string }[];
 };
 
+type RichBody = NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']>;
+
 /** One block in a custom page. Headlines use "\n" for line breaks and *text* for italic emphasis. */
 export type PageSection =
-  | { id: string; type: 'hero'; eyebrow?: string; headline: string; body?: PortableTextBlock[]; image?: { url: string; alt?: string } }
-  | { id: string; type: 'text'; heading?: string; body: NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']> }
+  | { id: string; type: 'hero'; eyebrow?: string; headline: string; body?: RichBody; image?: { url: string; alt?: string } }
+  | { id: string; type: 'text'; heading?: string; body: RichBody }
   | { id: string; type: 'image'; url: string; alt: string; caption?: string; width: 'contained' | 'full' }
   | { id: string; type: 'media'; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string; width: 'contained' | 'full' }
   | { id: string; type: 'gallery'; heading?: string; perRow: 2 | 3 | 4; items: { id: string; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string }[] }
   | { id: string; type: 'embed'; heading?: string; perRow: 1 | 2 | 3; items: { id: string; url: string; caption?: string }[] }
-  | { id: string; type: 'columns'; heading?: string; items: { id: string; title: string; body?: PortableTextBlock[];}[] }
+  | { id: string; type: 'columns'; heading?: string; items: { id: string; title: string; body?: RichBody }[] }
   | { id: string; type: 'cta'; headline: string; buttonLabel: string; buttonHref: string };
-  
+
 
 export type CustomPage = {
   title: string;

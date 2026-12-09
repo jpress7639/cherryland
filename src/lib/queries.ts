@@ -17,7 +17,7 @@ export const SERVICES_QUERY = defineQuery(`
     includes[]{ title, body },
     samplesHeadline,
     samplesSub,
-    samples[]{ title, label, link, "image": image.asset->url },
+    samples[]{ title, label, link, hoverText, "image": image.asset->url },
     steps[]{ title, body },
     sections[]{
       _key,

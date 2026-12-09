@@ -157,8 +157,9 @@ export const getServices = cache(async (preview = false): Promise<Service[]> => 
     samples: row.samples.map((s) => ({
       title: s.title,
       label: s.label,
-      image: orUndefined(s.image),
       link: orUndefined(s.link),
+      hoverText: orUndefined(s.hoverText),
+      image: orUndefined(s.image),
     })),
     steps: row.steps ?? [],
     sections: mapSections(row.sections as SectionRow[] | null),

@@ -84,6 +84,14 @@ export const service = defineType({
             defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'label', type: 'string', validation: (r) => r.required() }),
             defineField({ name: 'image', type: 'image', options: { hotspot: true } }),
+            defineField({
+              name: 'hoverText',
+              title: 'Hover description',
+              type: 'text',
+              rows: 3,
+              description: 'Optional. Short summary shown over the tile when someone hovers it (or taps it on a phone). Leave empty for no hover text.',
+              validation: (r) => r.max(160).warning('Keep it short, around 160 characters, so it fits on the tile.'),
+            }),
             defineField({                                                                 // new
               name: 'link',
               title: 'Link (optional)',
