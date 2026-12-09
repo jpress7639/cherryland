@@ -2296,6 +2296,29 @@ img {
   color: #3f0e17;
 }
 
+/* Rich text: headings, alignment, links (add to globals.css) */
+.storyline__body h2, .page-text__body h2 { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; margin: 48px 0 20px; }
+.storyline__body h3, .page-text__body h3 { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.15; margin: 40px 0 16px; }
+.storyline__body h4, .page-text__body h4 { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 32px 0 12px; }
+.storyline__body h5, .page-text__body h5 { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.4; margin: 28px 0 10px; }
+.storyline__body > :first-child, .page-text__body > :first-child { margin-top: 0; }
+
+.storyline__body ul, .storyline__body ol,
+.page-text__body ul, .page-text__body ol { font-size: 17px; line-height: 1.85; margin: 0 0 24px 1.25em; }
+.storyline__body li, .page-text__body li { margin-bottom: 6px; }
+
+.storyline__body a, .page-text__body a { color: var(--cherry); text-decoration: underline; text-underline-offset: 3px; }
+.storyline__body a:hover, .page-text__body a:hover { text-decoration-thickness: 2px; }
+
+.align-center { text-align: center; }
+.align-right { text-align: right; }
+.pull-quote.align-center { border-left: 0; padding-left: 0; }
+.pull-quote.align-right { border-left: 0; border-right: 2px solid var(--cherry); padding-left: 0; padding-right: 24px; }
+
+/* drop cap only when the first paragraph is left-aligned */
+.storyline__body p.align-center:first-child::first-letter,
+.storyline__body p.align-right:first-child::first-letter { all: unset; }
+
 /* ==========================================================================
    Responsive: all max-width breakpoint rules. Keep this block LAST in the file
    so it overrides the base styles above.

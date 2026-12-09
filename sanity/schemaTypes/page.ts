@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { richTextBlock } from './richText';
 
 /** URLs that already belong to a built-in route and can't be used by a custom page. */
 export const RESERVED_SLUGS = ['about', 'contact', 'services', 'work', 'studio', 'api', 'draft'];
@@ -14,7 +15,7 @@ export const sectionMembers = [
     fields: [
       defineField({ name: 'eyebrow', type: 'string', description: 'Small label above the headline' }),
       defineField({ name: 'headline', type: 'string', description: headlineHelp, validation: (r) => r.required() }),
-      defineField({ name: 'body', type: 'text', rows: 4 }),
+      defineField({ name: 'body', type: 'array', of: [richTextBlock()] }),
       defineField({
         name: 'image',
         type: 'image',
@@ -31,22 +32,7 @@ export const sectionMembers = [
     title: 'Text',
     fields: [
       defineField({ name: 'heading', type: 'string', description: headlineHelp }),
-      defineField({
-        name: 'body',
-        type: 'array',
-        validation: (r) => r.required(),
-        of: [
-          defineArrayMember({
-            type: 'block',
-            styles: [
-              { title: 'Paragraph', value: 'normal' },
-              { title: 'Pull quote', value: 'blockquote' },
-            ],
-            lists: [],
-            marks: { decorators: [{ title: 'Italic', value: 'em' }], annotations: [] },
-          }),
-        ],
-      }),
+      defineField({ name: 'body', type: 'array', validation: (r) => r.required(), of: [richTextBlock()] }),
     ],
     preview: { select: { title: 'heading' }, prepare: ({ title }) => ({ title: String(title ?? 'Text block').replace(/\*/g, ''), subtitle: 'Text' }) },
   }),
@@ -168,7 +154,7 @@ export const sectionMembers = [
             name: 'column',
             fields: [
               defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
-              defineField({ name: 'body', type: 'text', rows: 4, validation: (r) => r.required() }),
+              defineField({ name: 'body', type: 'array', of: [richTextBlock()], validation: (r) => r.required() }),
             ],
             preview: { select: { title: 'title', subtitle: 'body' } },
           }),

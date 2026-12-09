@@ -1,17 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { PortableText, type PortableTextComponents } from '@portabletext/react';
+import { PortableText } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { PageSection } from '@/lib/types';
 import { Rich } from './Rich';
 import { Embed } from './Embed';
+import { richTextComponents } from '@/components/richTextComponents'
 
-const textComponents: PortableTextComponents = {
-  block: {
-    normal: ({ children }) => <p>{children}</p>,
-    blockquote: ({ children }) => <blockquote className="pull-quote">{children}</blockquote>,
-  },
-};
 
 const isExternal = (href: string) => /^https?:\/\//i.test(href);
 
@@ -37,7 +32,11 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                         <Rich text={s.headline} />
                       </h2>
                     )}
-                    {s.body && <p className="page-hero__body">{s.body}</p>}
+                    {s.body && s.body.length > 0 && (
+                      <div className="page-hero__body">
+                        <PortableText value={s.body as PortableTextBlock[]} components={richTextComponents} />
+                      </div>
+                    )}
                   </div>
                   {s.image && (
                     <div className="page-hero__photo">
@@ -58,7 +57,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                     </h2>
                   )}
                   <div className="page-text__body">
-                    <PortableText value={s.body as PortableTextBlock[]} components={textComponents} />
+                    <PortableText value={s.body as PortableTextBlock[]} components={richTextComponents} />
                   </div>
                 </div>
               </section>
@@ -132,7 +131,9 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                     {s.items.map((item) => (
                       <li key={item.id}>
                         <h3>{item.title}</h3>
-                        <p>{item.body}</p>
+                        <div className="page-columns__text">
+                          <PortableText value={item.body as PortableTextBlock[]} components={richTextComponents} />
+                        </div>
                       </li>
                     ))}
                   </ul>

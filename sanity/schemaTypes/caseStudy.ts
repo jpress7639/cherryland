@@ -1,5 +1,7 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { sectionMembers } from './page';
+import { richTextBlock } from './richText';
+
 
 const serviceOptions = [
   { title: 'Partnerships', value: 'partnerships' },
@@ -56,17 +58,7 @@ export const caseStudy = defineType({
     defineField({
       name: 'story',
       type: 'array',
-      of: [
-        defineArrayMember({
-          type: 'block',
-          styles: [
-            { title: 'Paragraph', value: 'normal' },
-            { title: 'Pull quote', value: 'blockquote' },
-          ],
-          lists: [],
-          marks: { decorators: [{ title: 'Italic', value: 'em' }], annotations: [] },
-        }),
-      ],
+      of: [richTextBlock()],
     }),
     defineField({
       name: 'sections',

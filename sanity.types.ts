@@ -154,9 +154,14 @@ export type Service = {
         _type: "span";
         _key: string;
       }>;
-      style?: "normal" | "blockquote";
-      listItem?: never;
-      markDefs?: null;
+      style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
       level?: number;
       _type: "block";
       _key: string;
@@ -219,7 +224,25 @@ export type Service = {
     heading?: string;
     items: Array<{
       title: string;
-      body: string;
+      body: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          newTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }>;
       _type: "column";
       _key: string;
     }>;
@@ -320,9 +343,14 @@ export type CaseStudy = {
       _type: "span";
       _key: string;
     }>;
-    style?: "normal" | "blockquote";
-    listItem?: never;
-    markDefs?: null;
+    style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href: string;
+      newTab?: boolean;
+      _type: "link";
+      _key: string;
+    }>;
     level?: number;
     _type: "block";
     _key: string;
@@ -336,9 +364,14 @@ export type CaseStudy = {
         _type: "span";
         _key: string;
       }>;
-      style?: "normal" | "blockquote";
-      listItem?: never;
-      markDefs?: null;
+      style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
       level?: number;
       _type: "block";
       _key: string;
@@ -401,7 +434,25 @@ export type CaseStudy = {
     heading?: string;
     items: Array<{
       title: string;
-      body: string;
+      body: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          newTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }>;
       _type: "column";
       _key: string;
     }>;
@@ -459,7 +510,25 @@ export type Page = {
   sections?: Array<{
     eyebrow?: string;
     headline: string;
-    body?: string;
+    body?: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }>;
     image?: {
       asset?: {
         _ref: string;
@@ -484,9 +553,14 @@ export type Page = {
         _type: "span";
         _key: string;
       }>;
-      style?: "normal" | "blockquote";
-      listItem?: never;
-      markDefs?: null;
+      style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
       level?: number;
       _type: "block";
       _key: string;
@@ -549,7 +623,25 @@ export type Page = {
     heading?: string;
     items: Array<{
       title: string;
-      body: string;
+      body: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          newTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }>;
       _type: "column";
       _key: string;
     }>;
@@ -783,7 +875,25 @@ export type SERVICES_QUERYResult = Array<{
     items: Array<{
       _key: string;
       title: string;
-      body: string;
+      body: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          newTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }>;
     }>;
     buttonLabel: null;
     buttonHref: null;
@@ -916,9 +1026,14 @@ export type SERVICES_QUERYResult = Array<{
         _type: "span";
         _key: string;
       }>;
-      style?: "blockquote" | "normal";
-      listItem?: never;
-      markDefs?: null;
+      style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
       level?: number;
       _type: "block";
       _key: string;
@@ -1021,9 +1136,14 @@ export type CASE_STUDY_QUERYResult = {
       _type: "span";
       _key: string;
     }>;
-    style?: "blockquote" | "normal";
-    listItem?: never;
-    markDefs?: null;
+    style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href: string;
+      newTab?: boolean;
+      _type: "link";
+      _key: string;
+    }>;
     level?: number;
     _type: "block";
     _key: string;
@@ -1047,7 +1167,25 @@ export type CASE_STUDY_QUERYResult = {
     items: Array<{
       _key: string;
       title: string;
-      body: string;
+      body: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          newTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }>;
     }>;
     buttonLabel: null;
     buttonHref: null;
@@ -1179,9 +1317,14 @@ export type CASE_STUDY_QUERYResult = {
         _type: "span";
         _key: string;
       }>;
-      style?: "blockquote" | "normal";
-      listItem?: never;
-      markDefs?: null;
+      style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
       level?: number;
       _type: "block";
       _key: string;
@@ -1253,7 +1396,25 @@ export type PAGE_QUERYResult = {
     items: Array<{
       _key: string;
       title: string;
-      body: string;
+      body: Array<{
+        children?: Array<{
+          marks?: Array<string>;
+          text?: string;
+          _type: "span";
+          _key: string;
+        }>;
+        style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+        listItem?: "bullet" | "number";
+        markDefs?: Array<{
+          href: string;
+          newTab?: boolean;
+          _type: "link";
+          _key: string;
+        }>;
+        level?: number;
+        _type: "block";
+        _key: string;
+      }>;
     }>;
     buttonLabel: null;
     buttonHref: null;
@@ -1331,7 +1492,25 @@ export type PAGE_QUERYResult = {
     _type: "heroSection";
     eyebrow: string | null;
     headline: string;
-    body: string | null;
+    body: Array<{
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: "span";
+        _key: string;
+      }>;
+      style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
+      level?: number;
+      _type: "block";
+      _key: string;
+    }> | null;
     heading: null;
     image: {
       url: string | null;
@@ -1408,9 +1587,14 @@ export type PAGE_QUERYResult = {
         _type: "span";
         _key: string;
       }>;
-      style?: "blockquote" | "normal";
-      listItem?: never;
-      markDefs?: null;
+      style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+      listItem?: "bullet" | "number";
+      markDefs?: Array<{
+        href: string;
+        newTab?: boolean;
+        _type: "link";
+        _key: string;
+      }>;
       level?: number;
       _type: "block";
       _key: string;

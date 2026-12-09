@@ -1,17 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { PortableText, type PortableTextComponents } from '@portabletext/react';
+import { PortableText } from '@portabletext/react';
 import type { PortableTextBlock } from '@portabletext/types';
 import type { CaseStudy } from '@/lib/types';
 import { Rich } from './Rich';
 import { PageSections } from './PageSections';
-
-const storyComponents: PortableTextComponents = {
-  block: {
-    normal: ({ children }) => <p>{children}</p>,
-    blockquote: ({ children }) => <blockquote className="pull-quote">{children}</blockquote>,
-  },
-};
+import { richTextComponents } from '@/components/richTextComponents'
 
 export function CaseStudyView({
   study,
@@ -86,7 +80,7 @@ export function CaseStudyView({
             </div>
             <div className="storyline__body">
               {/* Generated block types (markDefs: null) are narrower than PortableTextBlock; the shapes are compatible at runtime */}
-              <PortableText value={study.story as PortableTextBlock[]} components={storyComponents} />
+              <PortableText value={study.story as PortableTextBlock[]} components={richTextComponents} />
             </div>
           </div>
         </section>
