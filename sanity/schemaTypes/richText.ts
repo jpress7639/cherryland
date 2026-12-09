@@ -39,22 +39,8 @@ export const richTextBlock = () =>
           type: 'object',
           title: 'Link',
           fields: [
-            defineField({
-              name: 'href',
-              title: 'URL',
-              type: 'string',
-              description: 'Full link (https://…), a page on this site (/work), mailto:… or tel:…',
-              validation: (r) =>
-                r.required().custom((v) =>
-                  !v || /^(https?:\/\/|\/|mailto:|tel:|#)/i.test(v) ? true : 'Start with https://, /, mailto: or tel:'
-                ),
-            }),
-            defineField({
-              name: 'newTab',
-              title: 'Open in a new tab',
-              type: 'boolean',
-              initialValue: false,
-            }),
+            defineField({ name: 'href', title: 'URL', type: 'string' }),
+            defineField({ name: 'newTab', title: 'Open in a new tab', type: 'boolean' }),
           ],
         },
       ],
