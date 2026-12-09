@@ -2334,6 +2334,16 @@ img {
 .storyline__body p.align-center:first-child::first-letter,
 .storyline__body p.align-right:first-child::first-letter { all: unset; }
 
+/* Rich text in hero + columns */
+.page-hero__body a, .page-columns__text a { color: var(--cherry); text-decoration: underline; text-underline-offset: 3px; }
+.page-hero__body a:hover, .page-columns__text a:hover { text-decoration-thickness: 2px; }
+
+.page-hero__body strong, .page-columns__text strong { font-weight: 600; }
+.page-hero__body ul, .page-hero__body ol,
+.page-columns__text ul, .page-columns__text ol { margin: 0 0 16px 1.25em; }
+.page-hero__body p, .page-columns__text p { margin-bottom: 16px; }
+.page-hero__body > :last-child, .page-columns__text > :last-child { margin-bottom: 0; }
+
 /* ==========================================================================
    Responsive: all max-width breakpoint rules. Keep this block LAST in the file
    so it overrides the base styles above.

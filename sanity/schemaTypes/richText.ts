@@ -1,9 +1,4 @@
-import { createElement } from 'react';
 import { defineArrayMember, defineField } from 'sanity';
-
-// Studio-only preview so editors can see the alignment while typing
-const preview = (align: 'center' | 'right') => (props: { children?: React.ReactNode }) =>
-  createElement('span', { style: { display: 'block', textAlign: align } }, props.children);
 
 /**
  * One rich-text block config used by every text box on the site.
@@ -30,18 +25,16 @@ export const richTextBlock = () =>
         { title: 'Italic', value: 'em' },
         { title: 'Underline', value: 'underline' },
         // Alignment: select the whole paragraph/heading, then click Center or Right
-        { title: 'Center', value: 'center', component: preview('center') },
-        { title: 'Right', value: 'right', component: preview('right') },
+        { title: 'Center', value: 'center' },
+        { title: 'Right', value: 'right' },
       ],
       annotations: [
         {
           name: 'link',
           type: 'object',
           title: 'Link',
-          fields: [
-            defineField({ name: 'href', title: 'URL', type: 'string' }),
-            defineField({ name: 'newTab', title: 'Open in a new tab', type: 'boolean' }),
-          ],
+          options: { modal: { type: 'dialog' } },
+          fields: [defineField({ name: 'href', title: 'URL', type: 'string' })],
         },
       ],
     },
