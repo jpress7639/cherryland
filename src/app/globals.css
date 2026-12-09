@@ -1030,6 +1030,21 @@ img {
   background: #2a1c19;
 }
 
+.sample-tile__hover {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 32px 28px 64px;
+  background: rgba(0, 0, 0, 0.55);
+  color: var(--bg); text-align: center;
+  opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+}
+.sample-tile__hover p { font-family: var(--font-display), serif; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.4; }
+.sample-tile:hover .sample-tile__hover,
+.sample-tile:focus-within .sample-tile__hover,
+.sample-tile:focus .sample-tile__hover { opacity: 1; }
+.sample-tile__caption { z-index: 2; }
+.sample-tile:focus { outline: none; }
+
 .sample-tile__art {
   position: absolute;
   inset: 0;
