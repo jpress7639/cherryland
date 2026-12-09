@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import type { CASE_STUDY_QUERYResult, PAGE_QUERYResult } from '../../sanity.types';
+import type { CASE_STUDY_QUERY_RESULT, PAGE_QUERY_RESULT } from '../../sanity.types';
 import { fallbackAbout, fallbackHome, fallbackServices, fallbackStops } from './fallback';
 import {
   ABOUT_QUERY,
@@ -39,7 +39,7 @@ const withNumbers = (list: Omit<Service, 'number'>[]): Service[] =>
 
 // ---------- page blocks (shared by custom pages and services) ----------
 
-type SectionRow = NonNullable<NonNullable<PAGE_QUERYResult>['sections']>[number];
+type SectionRow = NonNullable<NonNullable<PAGE_QUERY_RESULT>['sections']>[number];
 
 function mapSections(rows: SectionRow[] | null | undefined): PageSection[] {
   return (rows ?? []).flatMap((s): PageSection[] => {
@@ -277,7 +277,7 @@ export async function getAboutPage(preview = false): Promise<AboutPage> {
 
 // ---------- case studies ----------
 
-type CaseStudyRow = NonNullable<CASE_STUDY_QUERYResult>;
+type CaseStudyRow = NonNullable<CASE_STUDY_QUERY_RESULT>;
 
 const toCaseStudy = (row: CaseStudyRow): CaseStudy => ({
   title: row.title,

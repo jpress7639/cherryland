@@ -32,6 +32,6 @@ export async function POST(req: Request) {
   // The road map embeds service names, colors, and links, so a service change refreshes it too
   if (payload._type === 'service') tags.add('roadMap');
 
-  tags.forEach((tag) => revalidateTag(tag));
+  tags.forEach((tag) => revalidateTag(tag, { expire: 0 }));
   return Response.json({ revalidated: [...tags] });
 }

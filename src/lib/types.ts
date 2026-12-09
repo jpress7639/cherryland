@@ -1,4 +1,4 @@
-import type { CASE_STUDY_QUERYResult } from '../../sanity.types';
+import type { CASE_STUDY_QUERY_RESULT } from '../../sanity.types';
 import type { PortableTextBlock } from '@portabletext/types';
 
 
@@ -60,7 +60,7 @@ export type CaseStudy = {
   videoUrl?: string;
   poster?: string;
   duration?: string;
-  story?: NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']>;
+  story?: NonNullable<NonNullable<CASE_STUDY_QUERY_RESULT>['story']>;
   sections?: PageSection[];
   gallery?: GalleryImage[];
   credits?: { group: 'team' | 'details'; label: string; value: string }[];
@@ -78,7 +78,7 @@ export type AboutPage = {
   crew: { id: string; name: string; role?: string; bio?: string; photo?: string }[];
 };
 
-type RichBody = NonNullable<NonNullable<CASE_STUDY_QUERYResult>['story']>;
+type RichBody = NonNullable<NonNullable<CASE_STUDY_QUERY_RESULT>['story']>;
 
 /** One block in a custom page. Headlines use "\n" for line breaks and *text* for italic emphasis. */
 export type PageSection =
