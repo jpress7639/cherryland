@@ -11,6 +11,7 @@ export const SERVICES_QUERY = defineQuery(`
     blurb,
     headline,
     lede,
+    ledeRich,
     "featureImage": featureImage{ "url": asset->url, alt },
     overviewHeadline,
     overviewBody,

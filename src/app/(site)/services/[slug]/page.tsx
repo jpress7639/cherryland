@@ -7,6 +7,9 @@ import type { CSSProperties } from 'react';
 import { Rich } from '@/components/Rich';
 import { getService, getServices } from '@/lib/content';
 import { PageSections } from '@/components/PageSections';
+import { PortableText } from '@portabletext/react';
+import type { PortableTextBlock } from '@portabletext/types';
+import { richTextComponents } from '@/components/richTextComponents';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -40,7 +43,13 @@ export default async function ServicePage({ params }: Props) {
             <h1 className="display service-hero__title">
               <Rich text={service.headline} />
             </h1>
-            {service.lede && <p className="lede">{service.lede}</p>}
+            {service.ledeRich && service.ledeRich.length > 0 ? (
+              <div className="lede lede--rich">
+                <PortableText value={service.ledeRich as PortableTextBlock[]} components={richTextComponents} />
+              </div>
+            ) : (
+              <p className="lede">{service.lede}</p>
+            )}
           </div>
           <div className="feature-image split-hero__media">
             {service.featureImage && (

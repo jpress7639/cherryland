@@ -114,6 +114,10 @@ img {
   color: var(--ink-soft);
 }
 
+.lede--rich p { font: inherit; color: inherit; margin: 0 0 12px; }
+.lede--rich > :last-child { margin-bottom: 0; }
+.lede--rich a { color: var(--cherry); text-decoration: underline; text-underline-offset: 3px; }
+
 .breadcrumb {
   display: flex;
   align-items: center;
@@ -898,7 +902,7 @@ img {
 
 /* ---------- service pages ---------- */
 .service-hero {
-  padding-block: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 64px);
+  padding-block: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 40px);
 }
 
 .service-hero__title {
@@ -1175,7 +1179,7 @@ img {
 
 .cta h2 {
   margin: 16px auto 0;
-  max-width: 16ch;
+  max-width: 25ch;
   font-size: clamp(34px, 4.6vw, 56px);
 }
 
@@ -2341,7 +2345,7 @@ img {
 .page-hero__body a, .page-columns__text a { color: var(--cherry); text-decoration: underline; text-underline-offset: 3px; }
 .page-hero__body a:hover, .page-columns__text a:hover { text-decoration-thickness: 2px; }
 
-.page-hero__body strong, .page-columns__text strong { font-weight: 600; }
+.page-hero__body strong, .page-columns__text strong { font-weight: 600; color: var(--ink) }
 .page-hero__body ul, .page-hero__body ol,
 .page-columns__text ul, .page-columns__text ol { margin: 0 0 16px 1.25em; }
 .page-hero__body p, .page-columns__text p { margin-bottom: 16px; }

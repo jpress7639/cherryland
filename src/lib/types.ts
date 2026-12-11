@@ -14,6 +14,7 @@ export type Service = {
   /** Use \n for line breaks and *text* for the italic cherry emphasis */
   headline: string;
   lede: string;
+  ledeRich?: NonNullable<NonNullable<CASE_STUDY_QUERY_RESULT>['story']>;
   featureImage?: { url: string; alt?: string };
   overviewHeadline?: string;
   overviewBody?: string;

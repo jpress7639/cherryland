@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { sectionMembers } from './page';
+import { richTextBlock } from './richText';
 
 const emphasisHelp = 'New line = line break. Wrap words in *asterisks* for the italic cherry accent.';
 
@@ -36,7 +37,20 @@ export const service = defineType({
       validation: (r) => r.required().max(200),
     }),
     defineField({ name: 'headline', type: 'text', rows: 2, description: emphasisHelp, validation: (r) => r.required() }),
-    defineField({ name: 'lede', type: 'text', rows: 3, validation: (r) => r.required() }),
+    defineField({
+      name: 'lede',
+      type: 'text',
+      rows: 3,
+      description: 'Plain text. Used for Google results and link previews. It also shows on the page unless "Intro (rich text)" below is filled in.',
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'ledeRich',
+      title: 'Intro (rich text)',
+      type: 'array',
+      of: [richTextBlock()],
+      description: 'Optional. When filled, it replaces the plain intro on the service page.',
+    }),
     defineField({
       name: 'featureImage',
       type: 'image',

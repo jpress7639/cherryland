@@ -132,6 +132,24 @@ export type Service = {
   blurb: string;
   headline: string;
   lede: string;
+  ledeRich?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal" | "h2" | "h3" | "h4" | "h5" | "blockquote";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
   featureImage?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -832,7 +850,7 @@ export type AllSanitySchemaTypes =
 
 // Source: src/lib/queries.ts
 // Variable: SERVICES_QUERY
-// Query: *[_type == "service"] | order(order asc) {    "slug": slug.current,    order,    name,    accent,    blurb,    headline,    lede,    "featureImage": featureImage{ "url": asset->url, alt },    overviewHeadline,    overviewBody,    includes[]{ title, body },    samplesHeadline,    samplesSub,    samples[]{ title, label, link, hoverText, "image": image.asset->url },    steps[]{ title, body },    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      perRow,      "gallery": gallery[]->{        _id,        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      links[]{ _key, url, caption },      items[]{ _key, title, body },      buttonLabel,      buttonHref    },    ctaHeadline  }
+// Query: *[_type == "service"] | order(order asc) {    "slug": slug.current,    order,    name,    accent,    blurb,    headline,    lede,    ledeRich,    "featureImage": featureImage{ "url": asset->url, alt },    overviewHeadline,    overviewBody,    includes[]{ title, body },    samplesHeadline,    samplesSub,    samples[]{ title, label, link, hoverText, "image": image.asset->url },    steps[]{ title, body },    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      perRow,      "gallery": gallery[]->{        _id,        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      links[]{ _key, url, caption },      items[]{ _key, title, body },      buttonLabel,      buttonHref    },    ctaHeadline  }
 export type SERVICES_QUERY_RESULT = Array<{
   slug: string;
   order: number;
@@ -841,6 +859,24 @@ export type SERVICES_QUERY_RESULT = Array<{
   blurb: string;
   headline: string;
   lede: string;
+  ledeRich: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "blockquote" | "h2" | "h3" | "h4" | "h5" | "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }> | null;
   featureImage: {
     url: string | null;
     alt: string | null;
@@ -1652,7 +1688,7 @@ export type PAGE_QUERY_RESULT = {
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "service"] | order(order asc) {\n    "slug": slug.current,\n    order,\n    name,\n    accent,\n    blurb,\n    headline,\n    lede,\n    "featureImage": featureImage{ "url": asset->url, alt },\n    overviewHeadline,\n    overviewBody,\n    includes[]{ title, body },\n    samplesHeadline,\n    samplesSub,\n    samples[]{ title, label, link, hoverText, "image": image.asset->url },\n    steps[]{ title, body },\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      "image": image{ "url": asset->url, alt },\n      "src": image.asset->url,\n      alt,\n      caption,\n      width,\n      "media": media->{\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      perRow,\n      "gallery": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    ctaHeadline\n  }\n': SERVICES_QUERY_RESULT;
+    '\n  *[_type == "service"] | order(order asc) {\n    "slug": slug.current,\n    order,\n    name,\n    accent,\n    blurb,\n    headline,\n    lede,\n    ledeRich,\n    "featureImage": featureImage{ "url": asset->url, alt },\n    overviewHeadline,\n    overviewBody,\n    includes[]{ title, body },\n    samplesHeadline,\n    samplesSub,\n    samples[]{ title, label, link, hoverText, "image": image.asset->url },\n    steps[]{ title, body },\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      "image": image{ "url": asset->url, alt },\n      "src": image.asset->url,\n      alt,\n      caption,\n      width,\n      "media": media->{\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      perRow,\n      "gallery": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    ctaHeadline\n  }\n': SERVICES_QUERY_RESULT;
     '\n  *[_type == "homePage"][0]{\n    eyebrow,\n    headline,\n    intro,\n    topics[]{ _key, label, "slug": page->slug.current },\n    selectedProjects[]{ _key, name, "slug": caseStudy->slug.current },\n    slides[]->{\n      _id,\n      kind,\n      alt,\n      "image": image.asset->url,\n      "video": videoFile.asset->url,\n      "poster": poster.asset->url\n    }\n  }\n': HOME_QUERY_RESULT;
     '\n  *[_type == "roadMap"][0].stops[]{\n    _key,\n    x,\n    y,\n    labelSide,\n    "label": coalesce(label, service->name),\n    "blurb": coalesce(blurb, service->blurb),\n    "accent": coalesce(accent, service->accent),\n    "href": select(defined(service) => "/services/" + service->slug.current, href)\n  }\n': ROAD_MAP_QUERY_RESULT;
     '\n  *[_type == "aboutPage"][0]{\n    headline,\n    "heroImage": heroImage{ "url": asset->url, alt },\n    founders[]{ _key, name, role, bio },\n    crewHeading,\n    crew[]{ _key, name, role, bio, "photo": photo.asset->url }\n  }\n': ABOUT_QUERY_RESULT;
