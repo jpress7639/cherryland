@@ -100,8 +100,8 @@ export function Embed({ url }: { url: string }) {
   if (p.kind === 'tiktok-post') {
     return (
       <a className="embed-tile" href={url} target="_blank" rel="noopener noreferrer">
-        <span className="embed-tile__brand">TikTok</span>
-        <span className="embed-tile__title">Photo carousel</span>
+        <span className="embed-tile__brand">Gallery on TikTok</span>
+        <span className="embed-tile__title"><img src="/brand/cherry.png" alt="Cherry" /></span>
         <span className="embed-tile__cta">View on TikTok →</span>
       </a>
     );
