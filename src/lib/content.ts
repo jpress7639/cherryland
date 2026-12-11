@@ -91,6 +91,7 @@ function mapSections(rows: SectionRow[] | null | undefined): PageSection[] {
               poster: orUndefined(m.poster),
               alt: m.alt ?? '',
               caption: orUndefined(m.caption),
+              link: orUndefined(m.link),
             },
           ];
         });
