@@ -101,18 +101,33 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                     </h2>
                   )}
                   <ul className={`page-gallery__grid page-gallery__grid--${s.perRow}`}>
-                    {s.items.map((item) => (
-                      <li key={item.id}>
-                        <div className="page-gallery__frame">
-                          {item.kind === 'video' ? (
-                            <video src={item.url} poster={item.poster} controls playsInline preload="metadata" aria-label={item.alt || undefined} />
+                    {s.items.map((item) => {
+                      const tile = (
+                        <>
+                          <div className="page-gallery__frame">
+                            {item.kind === 'video' ? (
+                              <video src={item.url} poster={item.poster} controls playsInline preload="metadata" aria-label={item.alt || undefined} />
+                            ) : (
+                              <Image src={item.url} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                            )}
+                          </div>
+                          {item.caption && <p className="page-gallery__caption">{item.caption}</p>}
+                        </>
+                      );
+                      return (
+                        <li key={item.id}>
+                          {item.link ? (
+                            item.link.startsWith('/') ? (
+                              <Link href={item.link} className="page-gallery__link">{tile}</Link>
+                            ) : (
+                              <a href={item.link} className="page-gallery__link" target="_blank" rel="noopener noreferrer">{tile}</a>
+                            )
                           ) : (
-                            <Image src={item.url} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
+                            tile
                           )}
-                        </div>
-                        {item.caption && <p className="page-gallery__caption">{item.caption}</p>}
-                      </li>
-                    ))}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </section>

@@ -136,12 +136,14 @@ export const CASE_STUDY_QUERY = defineQuery(`
         "poster": poster.asset->url
       },
       "gallery": gallery[]->{
+        _id,
         kind,
         alt,
         caption,
+        link,
         "image": image.asset->url,
         "video": videoFile.asset->url,
-        "poster": poster.asset->url
+       "poster": poster.asset->url
       },
       links[]{ _key, url, caption },
       items[]{ _key, title, body },
@@ -197,6 +199,7 @@ export const PAGE_QUERY = defineQuery(`
         kind,
         alt,
         caption,
+        link,
         "image": image.asset->url,
         "video": videoFile.asset->url,
         "poster": poster.asset->url

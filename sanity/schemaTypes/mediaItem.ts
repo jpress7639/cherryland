@@ -47,6 +47,14 @@ export const mediaItem = defineType({
     }),
     defineField({ name: 'alt', type: 'string', description: 'Describe it for screen readers. Leave empty if purely decorative.' }),
     defineField({ name: 'caption', type: 'string' }),
+    defineField({
+      name: 'link',
+      title: 'Link (optional)',
+      type: 'string',
+      description: 'If set, this item becomes a link wherever it appears in a Gallery. A page on this site (like /work/white-claw) or a full address (https://…).',
+      validation: (r) =>
+        r.custom((v) => (!v || /^(https?:\/\/|\/|mailto:|tel:)/i.test(v) ? true : 'Start with /, https://, mailto: or tel:')),
+    }),
     defineField({ name: 'tags', type: 'array', of: [{ type: 'string' }], options: { layout: 'tags' }, description: 'For example: Eva Rose, shoot, behind the scenes' }),
   ],
   orderings: [
