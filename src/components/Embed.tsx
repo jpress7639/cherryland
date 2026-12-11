@@ -1,14 +1,31 @@
 'use client';
 
+import { url } from 'inspector/promises';
 import Script from 'next/script';
 import { useEffect, useRef } from 'react';
+
+function TikTokPost({ id, url }: { id: string; url?: string }) {
+  useEffect(() => {
+    const s = document.createElement('script');
+    s.src = 'https://www.tiktok.com/embed.js';
+    s.async = true;
+    document.body.appendChild(s);
+    return () => { s.remove(); };
+  }, []);
+
+  return (
+    <blockquote className="tiktok-embed" cite={url} data-video-id={id}>
+      <section />
+    </blockquote>
+  );
+}
 
 type Win = Window & {
   instgrm?: { Embeds: { process: () => void } };
   twttr?: { widgets: { load: (el?: HTMLElement) => void } };
 };
 
-function parse(raw: string): { kind: 'youtube' | 'vimeo' | 'instagram' | 'x' | 'link'; id?: string } {
+function parse(raw: string): { kind: 'youtube' | 'vimeo' | 'instagram' | 'x' | 'tiktok' | 'tiktok-post' | 'link'; id?: string } {
   let u: URL;
   try {
     u = new URL(raw);
@@ -27,6 +44,12 @@ function parse(raw: string): { kind: 'youtube' | 'vimeo' | 'instagram' | 'x' | '
   if (host === 'vimeo.com' && /^\d+$/.test(parts[0] ?? '')) return { kind: 'vimeo', id: parts[0] };
   if (host === 'instagram.com' && ['p', 'reel', 'tv'].includes(parts[0])) return { kind: 'instagram' };
   if ((host === 'x.com' || host === 'twitter.com') && parts.includes('status')) return { kind: 'x' };
+  if ((host === 'tiktok.com' || host === 'm.tiktok.com') && parts[1] === 'video' && /^\d+$/.test(parts[2] ?? '')) {
+    return { kind: 'tiktok', id: parts[2] };
+  }
+  if ((host === 'tiktok.com' || host === 'm.tiktok.com') && parts[1] === 'photo' && /^\d+$/.test(parts[2])) {
+    return { kind: 'tiktok-post', id: parts[2] };
+  }
   return { kind: 'link' };
 }
 
@@ -60,6 +83,29 @@ export function Embed({ url }: { url: string }) {
         <iframe src={`https://player.vimeo.com/video/${p.id}?dnt=1`} title="Vimeo video" loading="lazy" allow="fullscreen; picture-in-picture" allowFullScreen />
       </div>
     );
+
+  if (p.kind === 'tiktok')
+    return (
+      <div className="embed-tiktok">
+        <iframe
+          src={`https://www.tiktok.com/player/v1/${p.id}?description=1&music_info=1`}
+          title="TikTok video"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        />
+      </div>
+    );
+
+  if (p.kind === 'tiktok-post') {
+    return (
+      <a className="embed-tile" href={url} target="_blank" rel="noopener noreferrer">
+        <span className="embed-tile__brand">TikTok</span>
+        <span className="embed-tile__title">Photo carousel</span>
+        <span className="embed-tile__cta">View on TikTok →</span>
+      </a>
+    );
+  }
 
   if (p.kind === 'instagram')
     return (
