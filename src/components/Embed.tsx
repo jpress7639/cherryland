@@ -88,7 +88,7 @@ export function Embed({ url }: { url: string }) {
     return (
       <div className="embed-tiktok">
         <iframe
-          src={`https://www.tiktok.com/player/v1/${p.id}?description=1&music_info=1`}
+          src={`https://www.tiktok.com/player/v1/${p.id}?embed_from=webapp_share&music_info=1&description=1`}
           title="TikTok video"
           loading="lazy"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
