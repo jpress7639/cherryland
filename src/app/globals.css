@@ -2354,7 +2354,7 @@ section[id] {
 
 .page-text__heading {
   flex: 0 0 min(280px, 28%);
-  font-size: clamp(28px, 3vw, 34px);
+  font-size: clamp(28px, 3vw, 32px);
   font-weight: inherit;
   color: inherit;
 }
