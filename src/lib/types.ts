@@ -18,7 +18,7 @@ export type Service = {
   featureImage?: { url: string; alt?: string };
   overviewHeadline?: string;
   overviewBody?: string;
-  includes: { title: string; body: string }[];
+  includes: { title: string; body?: string; bodyRich?: RichBody }[];
   samplesHeadline: string;
   samplesSub: string;
   samples: { title: string; label: string; link?: string; hoverText?: string; image?: string }[]; steps: { title: string; body: string }[];

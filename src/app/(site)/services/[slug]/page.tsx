@@ -84,7 +84,13 @@ export default async function ServicePage({ params }: Props) {
                   <li key={item.title}>
                     <span className="includes__num">{String(i + 1).padStart(2, '0')}</span>
                     <h3>{item.title}</h3>
-                    <p>{item.body}</p>
+                    {item.bodyRich?.length ? (
+                      <div className="includes__body">
+                        <PortableText value={item.bodyRich as PortableTextBlock[]} components={richTextComponents} />
+                      </div>
+                    ) : (
+                      <p>{item.body}</p>
+                    )}
                   </li>
                 ))}
               </ul>

@@ -15,7 +15,7 @@ export const SERVICES_QUERY = defineQuery(`
     "featureImage": featureImage{ "url": asset->url, alt },
     overviewHeadline,
     overviewBody,
-    includes[]{ title, body },
+    includes[]{ title, body, bodyRich },
     samplesHeadline,
     samplesSub,
     samples[]{ title, label, link, hoverText, "image": image.asset->url },

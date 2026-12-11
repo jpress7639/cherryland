@@ -78,7 +78,23 @@ export const service = defineType({
           type: 'object',
           fields: [
             defineField({ name: 'title', type: 'string', validation: (r) => r.required() }),
-            defineField({ name: 'body', type: 'text', rows: 2, validation: (r) => r.required() }),
+            defineField({
+              name: 'bodyRich',
+              title: 'Body',
+              type: 'array',
+              of: [richTextBlock()],
+            }),
+            defineField({
+              name: 'body',
+              title: 'Body (old plain text)',
+              type: 'text',
+              rows: 2,
+              hidden: ({ parent }) => !!parent?.bodyRich?.length,
+              validation: (r) =>
+                r.custom((value, ctx) =>
+                  value || (ctx.parent as { bodyRich?: unknown[] })?.bodyRich?.length ? true : 'Add a body',
+                ),
+            }),
           ],
           preview: { select: { title: 'title', subtitle: 'body' } },
         }),
