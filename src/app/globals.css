@@ -135,7 +135,6 @@ img {
 }
 
 .section {
-  border-bottom: 1px solid var(--line);
   padding-block: var(--section-y);
 }
 

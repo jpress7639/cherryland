@@ -49,6 +49,7 @@ export type CaseStudy = {
   title: string;
   slug: string;
   /** Optional display headline. "\n" = line break, *text* = italic emphasis. Falls back to title. */
+  eyebrow?: string;
   headline?: string;
   tagline?: string;
   /** Search/link-preview description; falls back to the tagline */

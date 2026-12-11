@@ -283,6 +283,7 @@ type CaseStudyRow = NonNullable<CASE_STUDY_QUERY_RESULT>;
 const toCaseStudy = (row: CaseStudyRow): CaseStudy => ({
   title: row.title,
   slug: row.slug,
+  eyebrow: orUndefined(row.eyebrow),
   headline: orUndefined(row.headline),
   tagline: orUndefined(row.tagline),
   description: orUndefined(row.seoDescription),

@@ -103,6 +103,7 @@ export const CASE_STUDY_QUERY = defineQuery(`
   *[_type == "caseStudy" && slug.current == $slug][0]{
     title,
     "slug": slug.current,
+    eyebrow,
     headline,
     tagline,
     client,
@@ -117,7 +118,6 @@ export const CASE_STUDY_QUERY = defineQuery(`
     sections[]{
       _key,
       _type,
-      eyebrow,
       headline,
       body,
       heading,

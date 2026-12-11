@@ -332,6 +332,7 @@ export type CaseStudy = {
   _rev: string;
   title: string;
   slug: Slug;
+  eyebrow?: string;
   headline?: string;
   tagline?: string;
   client?: string;
@@ -1136,10 +1137,11 @@ export type ABOUT_QUERY_RESULT = {
 
 // Source: src/lib/queries.ts
 // Variable: CASE_STUDY_QUERY
-// Query: *[_type == "caseStudy" && slug.current == $slug][0]{    title,    "slug": slug.current,    headline,    tagline,    client,    year,    location,    services,    "videoUrl": coalesce(videoFile.asset->url, videoUrl),    "poster": poster.asset->url,    duration,    seoDescription,    story,    sections[]{      _key,      _type,      eyebrow,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      perRow,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      "gallery": gallery[]->{        _id,        kind,        alt,        caption,        link,        "image": image.asset->url,        "video": videoFile.asset->url,       "poster": poster.asset->url      },      links[]{ _key, url, caption },      items[]{ _key, title, body },      buttonLabel,      buttonHref    },    gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },    credits[]{ group, label, value },    "next": nextProject->{ title, "slug": slug.current, tagline }  }
+// Query: *[_type == "caseStudy" && slug.current == $slug][0]{    title,    "slug": slug.current,    eyebrow,    headline,    tagline,    client,    year,    location,    services,    "videoUrl": coalesce(videoFile.asset->url, videoUrl),    "poster": poster.asset->url,    duration,    seoDescription,    story,    sections[]{      _key,      _type,      headline,      body,      heading,      "image": image{ "url": asset->url, alt },      "src": image.asset->url,      alt,      caption,      width,      perRow,      "media": media->{        kind,        alt,        caption,        "image": image.asset->url,        "video": videoFile.asset->url,        "poster": poster.asset->url      },      "gallery": gallery[]->{        _id,        kind,        alt,        caption,        link,        "image": image.asset->url,        "video": videoFile.asset->url,       "poster": poster.asset->url      },      links[]{ _key, url, caption },      items[]{ _key, title, body },      buttonLabel,      buttonHref    },    gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },    credits[]{ group, label, value },    "next": nextProject->{ title, "slug": slug.current, tagline }  }
 export type CASE_STUDY_QUERY_RESULT = {
   title: string;
   slug: string;
+  eyebrow: string | null;
   headline: string | null;
   tagline: string | null;
   client: string | null;
@@ -1172,7 +1174,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "columnsSection";
-        eyebrow: null;
         headline: null;
         body: null;
         heading: string | null;
@@ -1213,7 +1214,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "ctaSection";
-        eyebrow: null;
         headline: string;
         body: null;
         heading: null;
@@ -1233,7 +1233,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "embedSection";
-        eyebrow: null;
         headline: null;
         body: null;
         heading: string | null;
@@ -1257,7 +1256,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "gallerySection";
-        eyebrow: null;
         headline: null;
         body: null;
         heading: string | null;
@@ -1286,7 +1284,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "imageSection";
-        eyebrow: null;
         headline: null;
         body: null;
         heading: null;
@@ -1309,7 +1306,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "mediaSection";
-        eyebrow: null;
         headline: null;
         body: null;
         heading: null;
@@ -1336,7 +1332,6 @@ export type CASE_STUDY_QUERY_RESULT = {
     | {
         _key: string;
         _type: "textSection";
-        eyebrow: null;
         headline: null;
         body: Array<{
           children?: Array<{
@@ -1661,7 +1656,7 @@ declare global {
     '\n  *[_type == "homePage"][0]{\n    eyebrow,\n    headline,\n    intro,\n    topics[]{ _key, label, "slug": page->slug.current },\n    selectedProjects[]{ _key, name, "slug": caseStudy->slug.current },\n    slides[]->{\n      _id,\n      kind,\n      alt,\n      "image": image.asset->url,\n      "video": videoFile.asset->url,\n      "poster": poster.asset->url\n    }\n  }\n': HOME_QUERY_RESULT;
     '\n  *[_type == "roadMap"][0].stops[]{\n    _key,\n    x,\n    y,\n    labelSide,\n    "label": coalesce(label, service->name),\n    "blurb": coalesce(blurb, service->blurb),\n    "accent": coalesce(accent, service->accent),\n    "href": select(defined(service) => "/services/" + service->slug.current, href)\n  }\n': ROAD_MAP_QUERY_RESULT;
     '\n  *[_type == "aboutPage"][0]{\n    headline,\n    "heroImage": heroImage{ "url": asset->url, alt },\n    founders[]{ _key, name, role, bio },\n    crewHeading,\n    crew[]{ _key, name, role, bio, "photo": photo.asset->url }\n  }\n': ABOUT_QUERY_RESULT;
-    '\n  *[_type == "caseStudy" && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    headline,\n    tagline,\n    client,\n    year,\n    location,\n    services,\n    "videoUrl": coalesce(videoFile.asset->url, videoUrl),\n    "poster": poster.asset->url,\n    duration,\n    seoDescription,\n    story,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      "image": image{ "url": asset->url, alt },\n      "src": image.asset->url,\n      alt,\n      caption,\n      width,\n      perRow,\n      "media": media->{\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      "gallery": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        link,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n       "poster": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },\n    credits[]{ group, label, value },\n    "next": nextProject->{ title, "slug": slug.current, tagline }\n  }\n': CASE_STUDY_QUERY_RESULT;
+    '\n  *[_type == "caseStudy" && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    eyebrow,\n    headline,\n    tagline,\n    client,\n    year,\n    location,\n    services,\n    "videoUrl": coalesce(videoFile.asset->url, videoUrl),\n    "poster": poster.asset->url,\n    duration,\n    seoDescription,\n    story,\n    sections[]{\n      _key,\n      _type,\n      headline,\n      body,\n      heading,\n      "image": image{ "url": asset->url, alt },\n      "src": image.asset->url,\n      alt,\n      caption,\n      width,\n      perRow,\n      "media": media->{\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      "gallery": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        link,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n       "poster": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    },\n    gallery[]{ "url": asset->url, alt, caption, "size": coalesce(size, "half") },\n    credits[]{ group, label, value },\n    "next": nextProject->{ title, "slug": slug.current, tagline }\n  }\n': CASE_STUDY_QUERY_RESULT;
     '\n  *[_type == "caseStudy"] | order(coalesce(featured, false) desc, year desc) {\n    title,\n    "slug": slug.current,\n    tagline,\n    client,\n    year,\n    "poster": poster.asset->url\n  }\n': CASE_STUDIES_QUERY_RESULT;
     '\n  *[_type == "page" && slug.current == $slug][0]{\n    title,\n    "slug": slug.current,\n    seoDescription,\n    hideFromSearch,\n    sections[]{\n      _key,\n      _type,\n      eyebrow,\n      headline,\n      body,\n      heading,\n      "image": image{ "url": asset->url, alt },\n      "src": image.asset->url,\n      alt,\n      caption,\n      width,\n      "media": media->{\n        kind,\n        alt,\n        caption,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      perRow,\n      "gallery": gallery[]->{\n        _id,\n        kind,\n        alt,\n        caption,\n        link,\n        "image": image.asset->url,\n        "video": videoFile.asset->url,\n        "poster": poster.asset->url\n      },\n      links[]{ _key, url, caption },\n      items[]{ _key, title, body },\n      buttonLabel,\n      buttonHref\n    }\n  }\n': PAGE_QUERY_RESULT;
   }

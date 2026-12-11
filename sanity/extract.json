@@ -2081,6 +2081,13 @@
         },
         "optional": false
       },
+      "eyebrow": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
+        },
+        "optional": true
+      },
       "headline": {
         "type": "objectAttribute",
         "value": {

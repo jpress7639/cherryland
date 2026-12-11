@@ -24,6 +24,11 @@ export const caseStudy = defineType({
       validation: (r) => r.required(),
     }),
     defineField({
+      name: 'eyebrow',
+      type: 'string',
+      description: 'Optional small label above the headline, like "Music · Case study". Leave empty to hide it.',
+    }),
+    defineField({
       name: 'headline',
       type: 'text',
       rows: 2,

@@ -35,6 +35,7 @@ export function CaseStudyView({
               <span aria-hidden="true">/</span>
               <span aria-current="page">{study.title}</span>
             </nav>
+            {study.eyebrow && <p className="eyebrow eyebrow--lg">{study.eyebrow}</p>}
             <h1 className="display case-hero__title">
               <Rich text={study.headline ?? study.title} />
             </h1>
