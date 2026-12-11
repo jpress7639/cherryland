@@ -155,6 +155,10 @@ img {
   padding-block: var(--section-y);
 }
 
+section[id] {
+  scroll-margin-top: 96px;
+}
+
 .btn-pill {
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1019,6 +1023,15 @@ img {
   color: var(--ink-soft);
 }
 
+.includes__body a {
+  color: var(--cherry);
+  font-weight: 600;
+}
+
+.includes__body a:hover {
+  text-decoration: underline;
+}
+
 .section-head {
   display: flex;
   justify-content: space-between;
@@ -1554,6 +1567,10 @@ img {
   padding-block: 20px clamp(32px, 5vw, 50px);
 }
 
+.case-hero .breadcrumb {
+  display: none;
+}
+
 .case-hero__title {
   font-size: clamp(40px, 6.2vw, 80px);
   max-width: 16ch;
@@ -1591,6 +1608,8 @@ img {
 .video-header {
   aspect-ratio: 16 / 9;
   margin-top: clamp(24px, 4vw, 64px);
+  position: relative;
+  overflow: hidden;
 }
 
 .video-header video {
@@ -2234,7 +2253,10 @@ img {
   text-align: left;
   transition: transform 0.2s ease;
 }
-.embed-tile:hover { transform: translateY(-3px); }
+
+.embed-tile:hover {
+  transform: translateY(-3px);
+}
 
 .embed-tile__brand {
   font-size: 0.75rem;
@@ -2242,10 +2264,12 @@ img {
   text-transform: uppercase;
   opacity: 0.6;
 }
+
 .embed-tile__title {
   font-size: clamp(1.5rem, 2.4vw, 2rem);
   line-height: 1.1;
 }
+
 .embed-tile__cta {
   align-self: flex-start;
   padding: 10px 18px;
@@ -2315,25 +2339,34 @@ img {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
-/* ---------- Studio text blocks: narrower column, more air ---------- */
+/* ---------- Studio text blocks: more air ---------- */ 
+
 .page-text {
   padding-block: clamp(12px, 2vw, 32px) clamp(48px, 7vw, 112px);
 }
 
-.page-text .page-text__inner {
-  flex-direction: column;
-  gap: clamp(18px, 2.2vw, 32px);
+/* Text sections: same layout as "The story" (heading left, body right) */
+.page-text__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(32px, 7vw, 100px);
 }
 
-.page-text .page-text__heading,
-.page-text .page-text__body {
-  flex: none;
-  width: 100%;
-  max-width: 60%;
+.page-text__heading {
+  flex: 0 0 min(280px, 28%);
+  font-size: clamp(28px, 3vw, 34px);
+  font-weight: inherit;
+  color: inherit;
 }
 
-.page-text .page-text__body p {
-  margin-bottom: 1.2em;
+.page-text__body {
+  max-width: 62ch;
+}
+
+.page-text__body p {
+  font-size: 17px;
+  line-height: 1.85;
+  margin-bottom: 24px;
 }
 
 .page-text .page-text__body p:last-child {
@@ -2597,6 +2630,15 @@ img {
 .page-columns__text> :last-child {
   margin-bottom: 0;
 }
+
+/* to make the page scroll smoothly to sections with an ID when using anchor links */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 
 /* ==========================================================================
    Responsive: all max-width breakpoint rules. Keep this block LAST in the file

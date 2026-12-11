@@ -63,9 +63,19 @@ export function CaseStudyView({
                 src={study.videoUrl}
                 aria-label={`${study.title} film`}
               />
+            ) : study.poster ? (
+              <Image
+                src={study.poster}
+                alt={study.title}
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 50vw"
+                className="video-header__image"
+                style={{ objectFit: 'cover', objectPosition: 'center' }}
+              />
             ) : (
               <div className="video-header__empty">
-                <span>Upload a film in Sanity to show the video here.</span>
+                <span>Upload a film or a cover image in Sanity to show it here.</span>
               </div>
             )}
             {study.duration && <span className="video-header__duration">{study.duration}</span>}

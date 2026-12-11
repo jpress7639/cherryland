@@ -19,7 +19,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
         switch (s.type) {
           case 'hero':
             return (
-              <section key={s.id} className="about-hero page-hero">
+              <section key={s.id} id={s.anchor} className="about-hero page-hero">
                 <div className={s.image ? 'wrap hero__grid' : 'wrap'}>
                   <div className="hero__copy">
                     {s.eyebrow && <p className="eyebrow eyebrow--lg">{s.eyebrow}</p>}
@@ -49,7 +49,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
 
           case 'text':
             return (
-              <section key={s.id} className="section page-text">
+              <section key={s.id} id={s.anchor} className="section page-text">
                 <div className="wrap page-text__inner">
                   {s.heading && (
                     <h2 className="display page-text__heading">
@@ -65,7 +65,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
 
           case 'image':
             return (
-              <figure key={s.id} className={`page-image page-image--${s.width}`}>
+              <figure key={s.id} id={s.anchor} className={`page-image page-image--${s.width}`}>
                 <div className={s.width === 'full' ? undefined : 'wrap'}>
                   <div className="page-image__frame">
                     <Image src={s.url} alt={s.alt} width={2000} height={1200} sizes="100vw" />
@@ -77,7 +77,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
 
           case 'media':
             return (
-              <figure key={s.id} className={`page-image page-image--${s.width}`}>
+              <figure key={s.id} id={s.anchor} className={`page-image page-image--${s.width}`}>
                 <div className={s.width === 'full' ? undefined : 'wrap'}>
                   <div className="page-image__frame">
                     {s.kind === 'video' ? (
@@ -93,7 +93,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
 
           case 'gallery':
             return (
-              <section key={s.id} className="section page-gallery">
+              <section key={s.id} id={s.anchor} className="section page-gallery">
                 <div className="wrap">
                   {s.heading && (
                     <h2 className="display page-columns__heading">
@@ -135,7 +135,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
 
           case 'columns':
             return (
-              <section key={s.id} className="section page-columns">
+              <section key={s.id} id={s.anchor} className="section page-columns">
                 <div className="wrap">
                   {s.heading && (
                     <h2 className="display page-columns__heading">
@@ -158,7 +158,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
 
           case 'cta':
             return (
-              <section key={s.id} className="cta cta--home">
+              <section key={s.id} id={s.anchor} className="cta cta--home">
                 <div className="wrap">
                   <h2 className="display">
                     <Rich text={s.headline} />
@@ -177,7 +177,7 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
             );
           case 'embed':
             return (
-              <section key={s.id} className="section page-embed">
+              <section key={s.id} id={s.anchor} className="section page-embed">
                 <div className="wrap">
                   {s.heading && (
                     <h2 className="display page-columns__heading">

@@ -42,7 +42,7 @@ const withNumbers = (list: Omit<Service, 'number'>[]): Service[] =>
 type SectionRow = NonNullable<NonNullable<PAGE_QUERY_RESULT>['sections']>[number];
 
 function mapSections(rows: SectionRow[] | null | undefined): PageSection[] {
-  return (rows ?? []).flatMap((s): PageSection[] => {
+  const built = (rows ?? []).flatMap((s): PageSection[] => {
     switch (s._type) {
       case 'heroSection':
         return [
@@ -130,6 +130,8 @@ function mapSections(rows: SectionRow[] | null | undefined): PageSection[] {
         return [];
     }
   });
+  const anchors = new Map((rows ?? []).map((s) => [s._key, s.anchor] as const));
+  return built.map((sec) => ({ ...sec, anchor: orUndefined(anchors.get(sec.id)) }));
 }
 
 // ---------- services ----------

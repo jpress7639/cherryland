@@ -22,6 +22,7 @@ export const SERVICES_QUERY = defineQuery(`
     steps[]{ title, body },
     sections[]{
       _key,
+      anchor,
       _type,
       eyebrow,
       headline,
@@ -117,6 +118,7 @@ export const CASE_STUDY_QUERY = defineQuery(`
     seoDescription,
     story,
     sections[]{
+      anchor,
       _key,
       _type,
       headline,
@@ -175,6 +177,7 @@ export const PAGE_QUERY = defineQuery(`
     seoDescription,
     hideFromSearch,
     sections[]{
+      anchor,
       _key,
       _type,
       eyebrow,

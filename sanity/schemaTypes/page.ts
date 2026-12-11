@@ -6,6 +6,16 @@ export const RESERVED_SLUGS = ['about', 'contact', 'services', 'work', 'studio',
 
 const headlineHelp = 'Use a line break for a new line, and wrap words in *asterisks* for the italic cherry accent.';
 
+/** Optional anchor so a block can be linked to, e.g. /press#pricing. Must be declared before sectionMembers. */
+const anchorField = defineField({
+  name: 'anchor',
+  title: 'Section ID (for links)',
+  type: 'string',
+  description: 'Optional. Lowercase letters, numbers and dashes, e.g. "pricing". Link to it with #pricing.',
+  validation: (r) =>
+    r.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, { name: 'section id' }).error('Use lowercase letters, numbers and dashes only'),
+});
+
 /** The content blocks available on Pages (and, minus the hero, on Services). */
 export const sectionMembers = [
   defineArrayMember({
@@ -23,6 +33,7 @@ export const sectionMembers = [
         description: 'Optional wide photo under the headline.',
         fields: [defineField({ name: 'alt', type: 'string' })],
       }),
+      anchorField,
     ],
     preview: { select: { title: 'headline', media: 'image' }, prepare: ({ title, media }) => ({ title: String(title ?? '').replace(/\*/g, ''), subtitle: 'Hero', media }) },
   }),
@@ -33,6 +44,7 @@ export const sectionMembers = [
     fields: [
       defineField({ name: 'heading', type: 'string', description: headlineHelp }),
       defineField({ name: 'body', type: 'array', validation: (r) => r.required(), of: [richTextBlock()] }),
+      anchorField,
     ],
     preview: { select: { title: 'heading' }, prepare: ({ title }) => ({ title: String(title ?? 'Text block').replace(/\*/g, ''), subtitle: 'Text' }) },
   }),
@@ -50,6 +62,7 @@ export const sectionMembers = [
         initialValue: 'contained',
         options: { list: [{ title: 'Contained', value: 'contained' }, { title: 'Full width', value: 'full' }], layout: 'radio' },
       }),
+      anchorField,
     ],
     preview: { select: { title: 'caption', subtitle: 'alt', media: 'image' }, prepare: ({ title, subtitle, media }) => ({ title: title || subtitle || 'Image', subtitle: 'Image', media }) },
   }),
@@ -66,6 +79,7 @@ export const sectionMembers = [
         initialValue: 'contained',
         options: { list: [{ title: 'Contained', value: 'contained' }, { title: 'Full width', value: 'full' }], layout: 'radio' },
       }),
+      anchorField,
     ],
     preview: { select: { title: 'media.title', subtitle: 'media.kind', photo: 'media.image', poster: 'media.poster' }, prepare: ({ title, subtitle, photo, poster }) => ({ title: title ?? 'Media', subtitle: subtitle === 'video' ? 'Video' : 'Photo', media: photo ?? poster }) },
   }),
@@ -90,6 +104,7 @@ export const sectionMembers = [
         initialValue: 3,
         options: { list: [2, 3, 4], layout: 'radio', direction: 'horizontal' },
       }),
+      anchorField,
     ],
     preview: {
       select: { title: 'heading', count: 'gallery' },
@@ -129,6 +144,7 @@ export const sectionMembers = [
         initialValue: 3,
         options: { list: [1, 2, 3], layout: 'radio', direction: 'horizontal' },
       }),
+      anchorField,
     ],
     preview: {
       select: { title: 'heading', links: 'links' },
@@ -160,6 +176,7 @@ export const sectionMembers = [
           }),
         ],
       }),
+      anchorField,
     ],
     preview: { select: { title: 'heading' }, prepare: ({ title }) => ({ title: String(title ?? 'Columns').replace(/\*/g, ''), subtitle: 'Columns' }) },
   }),
@@ -171,6 +188,7 @@ export const sectionMembers = [
       defineField({ name: 'headline', type: 'string', description: headlineHelp, validation: (r) => r.required() }),
       defineField({ name: 'buttonLabel', type: 'string', initialValue: 'Start a project' }),
       defineField({ name: 'buttonHref', type: 'string', initialValue: '/contact', description: 'A page on this site like /contact, or a full https:// link.' }),
+      anchorField,
     ],
     preview: { select: { title: 'headline' }, prepare: ({ title }) => ({ title: String(title ?? '').replace(/\*/g, ''), subtitle: 'Call to action' }) },
   }),

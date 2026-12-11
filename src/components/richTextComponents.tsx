@@ -39,8 +39,9 @@ export const richTextComponents: PortableTextComponents = {
     right: ({ children }) => <>{children}</>,
     link: ({ children, value }) => {
       const href: string = value?.href ?? '#';
+      const internal = href.startsWith('/') || href.startsWith('#');
       const external = /^https?:\/\//i.test(href);
-      if (!external && href.startsWith('/')) return <Link href={href}>{children}</Link>;
+      if (internal) return <Link href={href}>{children}</Link>;
       return (
         <a href={href} {...(value?.newTab || external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
           {children}
