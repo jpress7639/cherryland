@@ -93,7 +93,7 @@ export default async function HomePage() {
       <section className="cta cta--home">
         <div className="wrap">
           <h2 className="display">
-            <Rich text={'Got a story worth\n*building a world around?*'} />
+            <Rich text={'Ready to \n*make your move?*'} />
           </h2>
           <Link href="/contact" className="link-underline link-underline--light">
             Start a project →
