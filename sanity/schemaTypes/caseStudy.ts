@@ -42,7 +42,7 @@ export const caseStudy = defineType({
       name: 'services',
       type: 'array',
       of: [{ type: 'string' }],
-      options: { list: serviceOptions, layout: 'tags' },
+      options: { list: serviceOptions },
     }),
     defineField({
       name: 'videoFile',
