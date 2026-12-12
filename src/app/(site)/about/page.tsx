@@ -4,6 +4,7 @@ import { draftMode } from 'next/headers';
 import { CrewSlider } from '@/components/CrewSlider';
 import { Rich } from '@/components/Rich';
 import { getAboutPage } from '@/lib/content';
+import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'About Us',
@@ -66,6 +67,16 @@ export default async function AboutPage() {
           </div>
         </section>
       )}
+       <section className="cta cta--home">
+        <div className="wrap">
+          <h2 className="display">
+            <Rich text={'Ready to make \n*your move?*'} />
+          </h2>
+          <Link href="/contact" className="link-underline link-underline--light">
+            Start a project →
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
