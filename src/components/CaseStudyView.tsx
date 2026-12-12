@@ -87,7 +87,7 @@ export function CaseStudyView({
         <section className="section storyline">
           <div className="wrap storyline__inner">
             <div>
-              <h2 className="display">The story</h2>
+              <h2 className="display">The Story</h2>
             </div>
             <div className="storyline__body">
               {/* Generated block types (markDefs: null) are narrower than PortableTextBlock; the shapes are compatible at runtime */}
