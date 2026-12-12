@@ -42,7 +42,9 @@ function parse(raw: string): { kind: 'youtube' | 'vimeo' | 'instagram' | 'x' | '
     if (['shorts', 'embed', 'live'].includes(parts[0]) && parts[1]) return { kind: 'youtube', id: parts[1] };
   }
   if (host === 'vimeo.com' && /^\d+$/.test(parts[0] ?? '')) return { kind: 'vimeo', id: parts[0] };
-  if (host === 'instagram.com' && ['p', 'reel', 'tv'].includes(parts[0])) return { kind: 'instagram' };
+  if (host === 'instagram.com' && ['p', 'reel', 'reels', 'tv'].includes(parts[0]) && parts[1]) {
+    return { kind: 'instagram', id: parts[1] };
+  }
   if ((host === 'x.com' || host === 'twitter.com') && parts.includes('status')) return { kind: 'x' };
   if ((host === 'tiktok.com' || host === 'm.tiktok.com') && parts[1] === 'video' && /^\d+$/.test(parts[2] ?? '')) {
     return { kind: 'tiktok', id: parts[2] };
