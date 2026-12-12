@@ -2203,6 +2203,14 @@ section[id] {
 
 /* Social embeds: one shared height, set in a single place */
 
+.embed-grid li {
+  min-width: 0;
+}
+
+.embed-grid li a {
+  overflow-wrap: anywhere;
+}
+
 /* Social items: identical width and height, centered in their cell */
 .embed-grid li:has(.embed-social, .embed-tiktok, .embed-tile) {
   justify-self: center;
@@ -2339,7 +2347,7 @@ section[id] {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
-/* ---------- Studio text blocks: more air ---------- */ 
+/* ---------- Studio text blocks: more air ---------- */
 
 .page-text {
   padding-block: clamp(12px, 2vw, 32px) clamp(48px, 7vw, 112px);
@@ -2792,6 +2800,22 @@ section[id] {
   .related__list li:not(:last-child) {
     border-right: 0;
   }
+
+
+  .page-text__inner {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .page-text__heading {
+    flex: none;
+    width: 100%;
+  }
+
+  .page-text__body {
+    max-width: none;
+  }
+
 }
 
 @media (max-width: 520px) {
@@ -2889,6 +2913,12 @@ section[id] {
   .embed-grid,
   .embed-grid--2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .embed-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
