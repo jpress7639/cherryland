@@ -114,7 +114,7 @@ export function ContactForm() {
         <h2 className="display">
           Got it. <em>Talk soon.</em>
         </h2>
-        <p>We read every inquiry and reply within two business days.</p>
+        <p>We will read your inquiry and reply as soon as possible.</p>
         <button type="button" className="link-underline" onClick={() => setStatus('idle')}>
           Send another inquiry
         </button>

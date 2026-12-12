@@ -21,8 +21,7 @@ export default function ContactPage() {
             Let&rsquo;s build something <em>unforgettable.</em>
           </h1>
           <p className="lede">
-            Tell us about the project, the artist, and the timeline. We read every inquiry and reply within two
-            business days.
+            Tell us about the project, the artist, and the timeline. We read every inquiry and reply promptly.
           </p>
         </div>
       </section>
