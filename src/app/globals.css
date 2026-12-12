@@ -2925,6 +2925,10 @@ section[id] {
   .page-gallery__grid--4 {
     grid-template-columns: 1fr;
   }
+
+  .overview__inner:not(:has(.includes)) .overview__intro {
+    flex-basis: 250px;
+  }
 }
 
 @media (max-width: 900px) {
