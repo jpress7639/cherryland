@@ -21,21 +21,21 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://cherryland.la'),
   title: { default: 'Cherryland — Music, Brands, Politics', template: '%s — Cherryland' },
   description:
-    'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+    'Cherryland is a creative agency for music, brands, and politics. We develop brands, content, and campaigns that feel artful, sleek, and fun.',
   openGraph: {
     type: 'website',
     url: '/',
     siteName: 'Cherryland',
     title: 'Cherryland — Music, Brands, Politics',
     description:
-      'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+      'Cherryland is a creative agency for music, brands, and politics. We develop brands, content, and campaigns that feel artful, sleek, and fun.',
     images: [{ url: '/brand/cherryland-seo-logo.png', width: 1200, height: 630, alt: 'Cherryland' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Cherryland — Music, Brands, Politics',
     description:
-      'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+      'Cherryland is a creative agency for music, brands, and politics. We develop brands, content, and campaigns that feel artful, sleek, and fun.',
     images: ['/brand/cherryland-seo-logo.png'],
   },
 };
