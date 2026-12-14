@@ -18,21 +18,25 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'https://cherryland.vercel.app'),
-  title: { default: 'Cherryland', template: '%s — Cherryland' },
+  metadataBase: new URL('https://cherryland.la'),
+  title: { default: 'Cherryland — Music, Brands, Politics', template: '%s — Cherryland' },
   description:
-    "We tell stories we're passionate about for those who are ready to challenge convention. No matter how you roll the dice, your next move should be intentional and strategic.",
+    'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
   openGraph: {
     type: 'website',
+    url: '/',
     siteName: 'Cherryland',
-    title: 'Cherryland',
+    title: 'Cherryland — Music, Brands, Politics',
     description:
-      "We tell stories we're passionate about for those who are ready to challenge convention. No matter how you roll the dice, your next move should be intentional and strategic.",
-    images: [{ url: '/brand/CL_vertical_black.png', width: 1200, height: 630, alt: 'Cherryland' }],
+      'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+    images: [{ url: '/brand/cherryland-seo-logo.png', width: 1200, height: 630, alt: 'Cherryland' }],
   },
   twitter: {
     card: 'summary_large_image',
-    images: ['/brand/CL_vertical_black.png'],
+    title: 'Cherryland — Music, Brands, Politics',
+    description:
+      'Cherryland tells stories for music, brands, and politics: brand, content, campaign, and strategy.',
+    images: ['/brand/cherryland-seo-logo.png'],
   },
 };
 
