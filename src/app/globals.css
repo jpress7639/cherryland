@@ -2920,6 +2920,12 @@ section[id] {
   .embed-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .site-footer__legal {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
 
 @media (max-width: 640px) {
