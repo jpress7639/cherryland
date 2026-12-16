@@ -265,6 +265,7 @@ section[id] {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
+  padding-bottom: 0;
   text-transform: uppercase;
   color: #000;
 }
@@ -277,7 +278,7 @@ section[id] {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  gap: 5px 10px;
 }
 
 /* ---------- logo ---------- */
