@@ -261,6 +261,21 @@ section[id] {
   padding-top: 8px;
 }
 
+.site-header__contact {
+  align-self: flex-start;
+  margin-top: -6px;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+  text-decoration: none;
+}
+
+.site-header__contact:hover{
+  font-weight: 600;
+}
+
 /* ---------- logo ---------- */
 .logo {
   --logo-h: clamp(40px, 4.3vw, 64px);
@@ -2657,6 +2672,12 @@ section[id] {
   .site-header__inner {
     align-items: center;
     padding-block: 18px;
+  }
+
+  .site-header__hint,
+  .site-header__map,
+  .site-header__contact {
+    display: none;
   }
 
   .site-header__brand {

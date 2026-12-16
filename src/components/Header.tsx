@@ -49,7 +49,7 @@ export function Header({ stops }: { stops: MapStop[] }) {
   }, []);
 
   // Give the header a background once the page has scrolled
-   useEffect(() => {
+  useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -67,8 +67,11 @@ export function Header({ stops }: { stops: MapStop[] }) {
           </Link>
           <p className="site-header__hint">
             <span aria-hidden="true" className="site-header__diamond" />
-            Select a stop to explore
+            Select a stop to explore or
           </p>
+          <Link href="/contact" className="site-header__contact link-underline">
+            Skip to the finish line
+          </Link>
         </div>
 
         <div className="site-header__map">
