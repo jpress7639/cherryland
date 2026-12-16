@@ -65,13 +65,15 @@ export function Header({ stops }: { stops: MapStop[] }) {
           <Link href="/" aria-label="Cherryland home">
             <Logo />
           </Link>
-          <p className="site-header__hint">
-            <span aria-hidden="true" className="site-header__diamond" />
-            Select a stop to explore or
-          </p>
-          <Link href="/contact" className="site-header__contact link-underline">
-            Contact us here
-          </Link>
+          <div className="site-header__hint-row">
+            <p className="site-header__hint">
+              <span aria-hidden="true" className="site-header__diamond" />
+              Select a stop to explore or
+            </p>
+            <Link href="/contact" className="site-header__contact link-underline">
+              contact us here
+            </Link>
+          </div>
         </div>
 
         <div className="site-header__map">

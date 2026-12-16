@@ -262,18 +262,22 @@ section[id] {
 }
 
 .site-header__contact {
-  align-self: flex-start;
-  margin-top: -6px;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #000;
-  text-decoration: none;
 }
 
-.site-header__contact:hover{
+.site-header__contact:hover {
   font-weight: 600;
+}
+
+.site-header__hint-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
 }
 
 /* ---------- logo ---------- */
