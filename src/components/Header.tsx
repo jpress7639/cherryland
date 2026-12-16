@@ -70,7 +70,7 @@ export function Header({ stops }: { stops: MapStop[] }) {
             Select a stop to explore or
           </p>
           <Link href="/contact" className="site-header__contact link-underline">
-            Skip to the finish line
+            Contact us here
           </Link>
         </div>
 
