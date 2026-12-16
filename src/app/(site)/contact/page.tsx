@@ -21,7 +21,7 @@ export default function ContactPage() {
             Let&rsquo;s build something <em>unforgettable.</em>
           </h1>
           <p className="lede">
-            Tell us about the project, the artist, and the timeline. We read every inquiry and reply promptly.
+            Tell us about the project, the artist, and the timeline. We read every inquiry and reply as soon as possible.
           </p>
         </div>
       </section>
