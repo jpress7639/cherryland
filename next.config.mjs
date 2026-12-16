@@ -10,6 +10,15 @@ const nextConfig = {
       { source: '/services/campaign', destination: '/services/creative-direction', permanent: true },
     ];
   },
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?<host>.*\\.vercel\\.app)' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
