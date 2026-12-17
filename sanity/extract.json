@@ -1150,14 +1150,14 @@
         "value": {
           "type": "string"
         },
-        "optional": false
+        "optional": true
       },
       "samplesSub": {
         "type": "objectAttribute",
         "value": {
           "type": "string"
         },
-        "optional": false
+        "optional": true
       },
       "samples": {
         "type": "objectAttribute",
@@ -1255,7 +1255,7 @@
             }
           }
         },
-        "optional": false
+        "optional": true
       },
       "steps": {
         "type": "objectAttribute",

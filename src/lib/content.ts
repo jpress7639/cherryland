@@ -160,11 +160,11 @@ export const getServices = cache(async (preview = false): Promise<Service[]> => 
       body: orUndefined(i.body),
       bodyRich: orUndefined(i.bodyRich),
     })),
-    samplesHeadline: row.samplesHeadline,
-    samplesSub: row.samplesSub,
-    samples: row.samples.map((s) => ({
-      title: s.title,
-      label: s.label,
+    samplesHeadline: orUndefined(row.samplesHeadline),
+    samplesSub: orUndefined(row.samplesSub),
+    samples: (row.samples ?? []).map((s) => ({
+      title: s.title ?? '',
+      label: s.label ?? '',
       link: orUndefined(s.link),
       hoverText: orUndefined(s.hoverText),
       image: orUndefined(s.image),

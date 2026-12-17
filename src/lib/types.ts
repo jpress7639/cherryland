@@ -19,9 +19,10 @@ export type Service = {
   overviewHeadline?: string;
   overviewBody?: string;
   includes: { title: string; body?: string; bodyRich?: RichBody }[];
-  samplesHeadline: string;
-  samplesSub: string;
-  samples: { title: string; label: string; link?: string; hoverText?: string; image?: string }[]; steps: { title: string; body: string }[];
+  samplesHeadline?: string;
+  samplesSub?: string;
+  samples: { title: string; label: string; link?: string; hoverText?: string; image?: string }[]; 
+  steps: { title: string; body: string }[];
   ctaHeadline: string;
   sections?: PageSection[];
 };

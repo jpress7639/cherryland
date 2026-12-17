@@ -100,13 +100,13 @@ export const service = defineType({
         }),
       ],
     }),
-    defineField({ name: 'samplesHeadline', type: 'string', validation: (r) => r.required() }),
-    defineField({ name: 'samplesSub', type: 'string', validation: (r) => r.required() }),
+    defineField({ name: 'samplesHeadline', type: 'string' }),
+    defineField({ name: 'samplesSub', type: 'string' }),
     defineField({
       name: 'samples',
       title: 'Sample work',
       type: 'array',
-      validation: (r) => r.required().max(6),
+      validation: (r) => r.max(6),
       of: [
         defineArrayMember({
           type: 'object',

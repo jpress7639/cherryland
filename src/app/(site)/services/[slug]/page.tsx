@@ -98,39 +98,41 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
       )}
-      <section className="section samples">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 className="display">{service.samplesHeadline}</h2>
-            {service.samplesSub && <p className="lede">{service.samplesSub}</p>}
-          </div>
-          <ul className="sample-grid">
-            {service.samples.map((s) => (
-              <li key={s.title} className="sample-tile" data-linked={s.link ? '' : undefined}>
-                <div className="sample-tile__art">
-                  {s.image && <Image src={s.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />}
-                </div>
-                {s.hoverText && (
-                  <div className="sample-tile__hover">
-                    <p>{s.hoverText}</p>
+      {service.samples.length > 0 && (
+        <section className="section samples">
+          <div className="wrap">
+            {service.samplesHeadline && (
+              <div className="section-head">
+                <h2 className="display">{service.samplesHeadline}</h2>
+              </div>
+            )}
+            <ul className="sample-grid">
+              {service.samples.map((s) => (
+                <li key={s.title} className="sample-tile" data-linked={s.link ? '' : undefined}>
+                  <div className="sample-tile__art">
+                    {s.image && <Image src={s.image} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />}
                   </div>
-                )}
-                <div className="sample-tile__caption">
-                  <h3>{s.title}</h3>
-                  <span>{s.label}</span>
-                </div>
-                {s.link &&
-                  (s.link.startsWith('/') ? (
-                    <Link href={s.link} className="sample-tile__link" aria-label={`${s.title}, ${s.label}`} />
-                  ) : (
-                    <a href={s.link} className="sample-tile__link" target="_blank" rel="noopener noreferrer" aria-label={`${s.title}, ${s.label} (opens in a new tab)`} />
-                  ))}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
+                  {s.hoverText && (
+                    <div className="sample-tile__hover">
+                      <p>{s.hoverText}</p>
+                    </div>
+                  )}
+                  <div className="sample-tile__caption">
+                    <h3>{s.title}</h3>
+                    <span>{s.label}</span>
+                  </div>
+                  {s.link &&
+                    (s.link.startsWith('/') ? (
+                      <Link href={s.link} className="sample-tile__link" aria-label={`${s.title}, ${s.label}`} />
+                    ) : (
+                      <a href={s.link} className="sample-tile__link" target="_blank" rel="noopener noreferrer" aria-label={`${s.title}, ${s.label} (opens in a new tab)`} />
+                    ))}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
       {service.steps.length > 0 && (
         <section className="section process">
           <div className="wrap">

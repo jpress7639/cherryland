@@ -183,9 +183,9 @@ export type Service = {
     body?: string;
     _key: string;
   }>;
-  samplesHeadline: string;
-  samplesSub: string;
-  samples: Array<{
+  samplesHeadline?: string;
+  samplesSub?: string;
+  samples?: Array<{
     title: string;
     label: string;
     image?: {
@@ -945,15 +945,15 @@ export type SERVICES_QUERY_RESULT = Array<{
       _key: string;
     }> | null;
   }> | null;
-  samplesHeadline: string;
-  samplesSub: string;
+  samplesHeadline: string | null;
+  samplesSub: string | null;
   samples: Array<{
     title: string;
     label: string;
     link: string | null;
     hoverText: string | null;
     image: string | null;
-  }>;
+  }> | null;
   steps: Array<{
     title: string;
     body: string;
