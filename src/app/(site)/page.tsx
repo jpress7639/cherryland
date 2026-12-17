@@ -51,7 +51,7 @@ export default async function HomePage() {
       <section className="recent">
         <div className="wrap">
           <h2 className="display recent__title">
-            <Rich text={'Recent work, made for\nrooms that get loud.'} />
+            <Rich text={'Recent *Work*.'} />
           </h2>
           <ul className="recent__grid">
             {recentWorkSlots.map((slot, i) => {
