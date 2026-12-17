@@ -1,7 +1,6 @@
 import type { CASE_STUDY_QUERY_RESULT } from '../../sanity.types';
 import type { PortableTextBlock } from '@portabletext/types';
 
-
 export type Service = {
   slug: string;
   name: string;
@@ -85,8 +84,7 @@ type RichBody = NonNullable<NonNullable<CASE_STUDY_QUERY_RESULT>['story']>;
 
 /** One block in a custom page. Headlines use "\n" for line breaks and *text* for italic emphasis. */
 export type PageSection = (
-  | { id: string; type: 'hero'; eyebrow?: string; headline: string; body?: RichBody; image?: { url: string; alt?: string } }
-  | { id: string; type: 'text'; heading?: string; body: RichBody }
+| { id: string; type: 'hero'; eyebrow?: string; headline: string; body?: RichBody; image?: { url: string; alt?: string }; video?: string } | { id: string; type: 'text'; heading?: string; body: RichBody }
   | { id: string; type: 'image'; url: string; alt: string; caption?: string; width: 'contained' | 'full' }
   | { id: string; type: 'media'; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string; width: 'contained' | 'full' }
   | { id: string; type: 'gallery'; heading?: string; perRow: 2 | 3 | 4; items: { id: string; kind: 'photo' | 'video'; url: string; poster?: string; alt: string; caption?: string; link?: string }[] }

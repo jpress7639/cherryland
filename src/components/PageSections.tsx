@@ -6,6 +6,7 @@ import type { PageSection } from '@/lib/types';
 import { Rich } from './Rich';
 import { Embed } from './Embed';
 import { richTextComponents } from '@/components/richTextComponents'
+import { Media } from './Media';
 
 
 const isExternal = (href: string) => /^https?:\/\//i.test(href);
@@ -17,11 +18,27 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
     <>
       {sections.map((s, index) => {
         switch (s.type) {
-          case 'hero':
+          case 'hero': {
+            const split = Boolean(s.video);
+            const media = (s.image || s.video) && (
+              <div className="about-hero__photo">
+                <Media
+                  image={s.image?.url}
+                  video={s.video}
+                  alt={s.image?.alt ?? ''}
+                  sizes={split ? '(max-width: 900px) 100vw, 50vw' : '100vw'}
+                  priority={index === 0}
+                />
+              </div>
+            );
             return (
-              <section key={s.id} id={s.anchor} className="about-hero page-hero">
-                <div className={s.image ? 'wrap hero__grid' : 'wrap'}>
-                  <div className="hero__copy">
+              <section
+                key={s.id}
+                id={s.anchor}
+                className={`about-hero page-hero${split ? ' page-hero--split' : ''}`}
+              >
+                <div className={`wrap${split ? ' page-hero__grid' : ''}`}>
+                  <div className="page-hero__text">
                     {s.eyebrow && <p className="eyebrow eyebrow--lg">{s.eyebrow}</p>}
                     {index === 0 ? (
                       <h1 className="display about-hero__title">
@@ -32,20 +49,18 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                         <Rich text={s.headline} />
                       </h2>
                     )}
-                    {s.body && s.body.length > 0 && (
+                    {s.body && (
                       <div className="page-hero__body">
                         <PortableText value={s.body as PortableTextBlock[]} components={richTextComponents} />
                       </div>
                     )}
                   </div>
-                  {s.image && (
-                    <div className="page-hero__photo">
-                      <Image src={s.image.url} alt={s.image.alt ?? ''} fill priority={index === 0} sizes="(max-width: 900px) 100vw, 50vw" />
-                    </div>
-                  )}
+                  {split && media}
                 </div>
+                {!split && media}
               </section>
             );
+          }
 
           case 'text':
             return (

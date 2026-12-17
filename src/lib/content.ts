@@ -53,6 +53,7 @@ function mapSections(rows: SectionRow[] | null | undefined): PageSection[] {
             headline: s.headline,
             body: orUndefined(s.body),
             image: s.image?.url ? { url: s.image.url, alt: orUndefined(s.image.alt) } : undefined,
+            video: orUndefined(s.video),
           },
         ];
       case 'textSection':

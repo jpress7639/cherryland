@@ -1,5 +1,6 @@
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { richTextBlock } from './richText';
+import { videoField } from './videoField';
 
 /** URLs that already belong to a built-in route and can't be used by a custom page. */
 export const RESERVED_SLUGS = ['about', 'contact', 'services', 'work', 'studio', 'api', 'draft'];
@@ -30,9 +31,10 @@ export const sectionMembers = [
         name: 'image',
         type: 'image',
         options: { hotspot: true },
-        description: 'Optional wide photo under the headline.',
+        description: 'Optional wide photo under the headline. If you add a video below, this becomes its cover image.',
         fields: [defineField({ name: 'alt', type: 'string' })],
       }),
+      videoField(),
       anchorField,
     ],
     preview: { select: { title: 'headline', media: 'image' }, prepare: ({ title, media }) => ({ title: String(title ?? '').replace(/\*/g, ''), subtitle: 'Hero', media }) },
