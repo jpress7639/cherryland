@@ -18,27 +18,11 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
     <>
       {sections.map((s, index) => {
         switch (s.type) {
-          case 'hero': {
-            const split = Boolean(s.video);
-            const media = (s.image || s.video) && (
-              <div className="about-hero__photo">
-                <Media
-                  image={s.image?.url}
-                  video={s.video}
-                  alt={s.image?.alt ?? ''}
-                  sizes={split ? '(max-width: 900px) 100vw, 50vw' : '100vw'}
-                  priority={index === 0}
-                />
-              </div>
-            );
+          case 'hero':
             return (
-              <section
-                key={s.id}
-                id={s.anchor}
-                className={`about-hero page-hero${split ? ' page-hero--split' : ''}`}
-              >
-                <div className={`wrap${split ? ' page-hero__grid' : ''}`}>
-                  <div className="page-hero__text">
+              <section key={s.id} id={s.anchor} className="about-hero page-hero">
+                <div className="wrap hero__grid">
+                  <div className="hero__copy">
                     {s.eyebrow && <p className="eyebrow eyebrow--lg">{s.eyebrow}</p>}
                     {index === 0 ? (
                       <h1 className="display about-hero__title">
@@ -55,12 +39,20 @@ export function PageSections({ sections }: { sections: PageSection[] }) {
                       </div>
                     )}
                   </div>
-                  {split && media}
+                  {(s.image || s.video) && (
+                    <div className="page-hero__photo">
+                      <Media
+                        image={s.image?.url}
+                        video={s.video}
+                        alt={s.image?.alt ?? ''}
+                        sizes="(max-width: 900px) 100vw, 50vw"
+                        priority={index === 0}
+                      />
+                    </div>
+                  )}
                 </div>
-                {!split && media}
               </section>
             );
-          }
 
           case 'text':
             return (
